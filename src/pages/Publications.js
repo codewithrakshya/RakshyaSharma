@@ -21,6 +21,17 @@ const publications = [
     year: "2026",
     type: "Peer-reviewed article",
     title:
+      "Integrative Effects of Telomere Length, Epigenetic Age, and Mitochondrial DNA Abundance in Alzheimer Disease",
+    authors:
+      "Shea J. Andrews, Rakshya U. Sharma, Brendan A. Mitchell, Tong Tong, Luke W. Bonham, Alan E. Renton, Xiaoling Zhang, Marina Sirota, Duygu Tosun, Kristine Yaffe, et al.",
+    journal: "Neurology Genetics, 12(6), e200455",
+    url: "https://www.ovid.com/jnls/neung/fulltext/10.1212/nxg.0000000000200455~integrative-effects-of-telomere-length-epigenetic-age-and",
+    doi: "10.1212/NXG.0000000000200455",
+  },
+  {
+    year: "2026",
+    type: "Peer-reviewed article",
+    title:
       "Toward personalized medicine in AD/ADRD through genetic-exposome dementia risk assessments",
     authors:
       "Paulina Tolosa-Tort, Meri Okorie, Aadrita Chatterjee, Ana I. Boeriu, Rakshya U. Sharma, and Shea J. Andrews",
@@ -59,16 +70,6 @@ const publications = [
     journal: "Genetics in Medicine",
     url: "https://doi.org/10.1016/j.gim.2024.101336",
     doi: "10.1016/j.gim.2024.101336",
-  },
-  {
-    year: "2025",
-    type: "Preprint",
-    title:
-      "Integrative effects of Telomere Length, Epigenetic Age, and Mitochondrial DNA abundance in Alzheimer’s Disease",
-    authors: "Shea J. Andrews, Rakshya U. Sharma, Brendan A. Mitchell, et al.",
-    journal: "medRxiv",
-    url: "https://doi.org/10.1101/2025.07.16.25331683",
-    doi: "10.1101/2025.07.16.25331683",
   },
 ];
 
