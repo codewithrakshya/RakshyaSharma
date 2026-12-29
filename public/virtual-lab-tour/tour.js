@@ -7,7 +7,6 @@ const roles=[
     "name": "Dot",
     "title": "Lab Manager",
     "short": "Manager",
-    "trait": "My organized side",
     "desc": "Turns ideas into plans, keeps tasks organized, and tracks decisions.",
     "hair": "#46392d",
     "skin": "#dda876",
@@ -21,7 +20,6 @@ const roles=[
     "name": "Mira",
     "title": "Literature Scientist",
     "short": "Literature",
-    "trait": "My curious side",
     "desc": "Reads the literature, checks evidence, and asks what is still unknown.",
     "hair": "#473329",
     "skin": "#ad744f",
@@ -35,7 +33,6 @@ const roles=[
     "name": "Sia",
     "title": "Statistical Geneticist",
     "short": "Genetics",
-    "trait": "My visionary side",
     "desc": "Connects ideas to testable hypotheses and sound statistical models.",
     "hair": "#252f32",
     "skin": "#dfa77d",
@@ -49,7 +46,6 @@ const roles=[
     "name": "Ari",
     "title": "Bioinformatics Engineer",
     "short": "Engineering",
-    "trait": "My builder side",
     "desc": "Builds reproducible research pipelines and checks data quality.",
     "hair": "#6a4b34",
     "skin": "#c89263",
@@ -63,7 +59,6 @@ const roles=[
     "name": "Maya",
     "title": "Scientific Writer",
     "short": "Writing",
-    "trait": "My storytelling side",
     "desc": "Makes complex science clear without overstating the evidence.",
     "hair": "#362824",
     "skin": "#edb78a",
@@ -77,7 +72,6 @@ const roles=[
     "name": "Tia",
     "title": "Independent Reviewer",
     "short": "Review",
-    "trait": "My challenger side",
     "desc": "Questions assumptions, identifies bias, and challenges conclusions.",
     "hair": "#5a4b3d",
     "skin": "#ab734f",
@@ -91,7 +85,6 @@ const roles=[
     "name": "Zia",
     "title": "Research Mentor",
     "short": "Mentor",
-    "trait": "My encouraging side",
     "desc": "Explains concepts, builds understanding, and encourages learning.",
     "hair": "#7b503b",
     "skin": "#e1aa80",
@@ -105,7 +98,6 @@ const roles=[
     "name": "Rakshya",
     "title": "Researcher",
     "short": "Researcher",
-    "trait": "The human behind the lab",
     "desc": "Brings these perspectives together and makes the scientific decisions.",
     "hair": "#2d2726",
     "skin": "#c68759",
@@ -127,7 +119,7 @@ const sample=[
   ],
   [
     "Before we model it, what does the literature actually tell us?",
-    "Mira brings curiosity to the evidence and notes what remains unknown.",
+    "Mira checks the literature and identifies evidence gaps.",
     "Review the evidence",
     "Study the existing findings and their limits.",
     "Check population, phenotype and prior methods"
@@ -350,7 +342,7 @@ function build(){
 }
 function render(){
   const r=byId(selected),speaker=byId(stageOrder[speakerIndex]);$("scene").classList.toggle("meeting",meeting);
-  $("profileRole").textContent=r.title;$("profileName").textContent=r.name;$("profileTrait").textContent=r.trait;$("profileDesc").textContent=r.desc;fillPortrait(r,pc);positionMeetingName();
+  $("profileRole").textContent=r.title;$("profileName").textContent=r.name;$("profileDesc").textContent=r.desc;fillPortrait(r,pc);positionMeetingName();
   for(const b of document.querySelectorAll("[data-role]")){b.classList.toggle("selected",b.dataset.role===selected);b.classList.toggle("active",meeting&&b.dataset.role===speaker.id);b.setAttribute("aria-pressed",String(b.dataset.role===selected))}
   $("play").textContent=playing?"Ⅱ Pause playback":meeting?"▶ Resume playback":finished?"↻ Replay sample meeting":"▶ Watch sample meeting";
   $("room").classList.toggle("active",meeting);$("room").querySelector("span").textContent=meeting?"Sample meeting":"Huddle room";$("room").setAttribute("aria-label",meeting?"View the sample meeting":"Watch a scripted sample meeting");
