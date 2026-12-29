@@ -38,7 +38,7 @@ const AIAvatar = () => {
             <img
               src={rakshyaLogo}
               alt="Rakshya AI logo"
-              className="object-cover w-20 h-20 border-2 rounded-full shadow-lg border-blush-200/80"
+              className="portfolio-rose-logo object-cover w-20 h-20 border-2 rounded-full shadow-lg border-blush-200/80"
             />
             <div>
               <p className="text-sm font-semibold tracking-widest text-blush-700 uppercase">
@@ -136,7 +136,7 @@ const AIAvatar = () => {
                 <img
                   src={rakshyaLogo}
                   alt=""
-                  className="w-16 h-16 rounded-2xl"
+                  className="portfolio-rose-logo w-16 h-16 rounded-2xl"
                 />
               </div>
               <h3 className="text-2xl font-bold text-blush-950">

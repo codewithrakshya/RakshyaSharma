@@ -32,6 +32,18 @@ function App() {
   return (
     <ThemeProvider theme={portfolioTheme}>
     <div className="App font-poppins bg-blush-50 text-ink-900">
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
+        <defs>
+          <filter id="portfolio-rose-logo" colorInterpolationFilters="sRGB">
+            {/* Map the original logo's dark-to-light tones to rose-to-white. */}
+            <feColorMatrix type="matrix" values="
+              0.1076 0.3619 0.0365 0 0.4941
+              0.1475 0.4963 0.0501 0 0.3059
+              0.1351 0.4543 0.0459 0 0.3647
+              0 0 0 1 0" />
+          </filter>
+        </defs>
+      </svg>
       <Helmet>
         <title>Rakshya Sharma | Bioinformatician</title>
         <meta

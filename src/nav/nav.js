@@ -42,7 +42,7 @@ const Navigation = () => {
           <img
             src={rakshyaLogo}
             alt=""
-            className="w-10 h-10 rounded-full shadow-sm md:w-12 md:h-12"
+            className="portfolio-rose-logo w-10 h-10 rounded-full shadow-sm md:w-12 md:h-12"
           />
         </Link>
         <div className="flex min-w-0 flex-1 justify-start md:justify-center lg:flex-initial">

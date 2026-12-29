@@ -45,3 +45,8 @@ body {
 
 /* Match native selection and keyboard interaction to the lab palette. */
 ::selection { background: #e5c9ce; color: #402530; }
+
+/* Brand recolor is non-destructive: the original monogram image is retained. */
+.portfolio-rose-logo {
+  filter: url("#portfolio-rose-logo");
+}
