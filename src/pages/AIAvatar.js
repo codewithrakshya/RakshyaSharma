@@ -24,7 +24,7 @@ const AIAvatar = () => {
   return (
     <section
       id="ai-avatar"
-      className="px-5 py-20 overflow-hidden bg-blush-100 border-y border-blush-200 md:px-8"
+      className="px-5 py-20 overflow-hidden bg-white border-y border-blush-200 md:px-8"
       aria-labelledby="ai-avatar-title"
     >
       <div className="grid max-w-6xl gap-10 mx-auto lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
@@ -131,8 +131,8 @@ const AIAvatar = () => {
               </a>
             </>
           ) : (
-            <div className="flex flex-col items-center justify-center h-[660px] p-8 text-center bg-gradient-to-b from-blush-50 to-white">
-              <div className="flex items-center justify-center w-16 h-16 mb-5 text-3xl bg-blush-100 rounded-2xl">
+            <div className="flex flex-col items-center justify-center h-[660px] p-8 text-center bg-white">
+              <div className="flex items-center justify-center w-16 h-16 mb-5 text-3xl bg-white rounded-2xl">
                 <img
                   src={rakshyaLogo}
                   alt=""

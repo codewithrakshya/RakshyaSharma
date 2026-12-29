@@ -110,7 +110,7 @@ const About = () => {
                 research mentorship and scientific communication complement my
                 work in biomedical data science and statistical genetics.
               </p>
-              <div className="p-5 mt-3 border border-blush-100 bg-blush-50 rounded-2xl">
+              <div className="p-5 mt-3 border border-blush-100 bg-white rounded-2xl">
                 <h3 className="mb-3 text-xl font-bold text-blush-950">
                   Current Focus
                 </h3>

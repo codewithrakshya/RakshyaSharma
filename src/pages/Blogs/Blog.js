@@ -31,12 +31,12 @@ const Blog = () => {
             key={blog.id}
             className="overflow-hidden transition-transform transform bg-white border border-ink-200 shadow-md rounded-2xl hover:-translate-y-1"
           >
-            <div className="flex items-end h-40 p-6 bg-gradient-to-br from-blush-100 via-blush-200 to-blush-300">
-              <span className="px-3 py-1 text-sm font-semibold text-blush-900 bg-white rounded-full">
+            <div className="flex items-center px-6 pt-6 bg-white">
+              <span className="px-3 py-1 text-sm font-semibold text-blush-800 bg-white border border-blush-200 rounded-full">
                 {blog.category}
               </span>
             </div>
-            <div className="p-6">
+            <div className="px-6 pb-6 pt-4">
               {blog.platform && (
                 <p className="mb-2 text-xs font-bold tracking-widest text-blush-700 uppercase">
                   Published on {blog.platform}

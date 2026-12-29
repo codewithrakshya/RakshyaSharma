@@ -21,7 +21,7 @@ const ReproducibleWorkflows = () => {
           collection of scripts in the right order.
         </p>
 
-        <aside className="p-6 border border-blush-200 bg-blush-50 rounded-2xl">
+        <aside className="p-6 border border-blush-200 bg-white rounded-2xl">
           <h2 className="text-xl font-bold text-blush-950">Practical tips</h2>
           <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
             <li>Keep configuration separate from code and make dependencies explicit.</li>

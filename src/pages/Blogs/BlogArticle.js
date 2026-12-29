@@ -24,7 +24,7 @@ const BlogArticle = ({
       {(tips.length > 0 ||
         learningOutcomes.length > 0 ||
         useCases.length > 0) && (
-        <aside className="p-6 border border-blush-200 bg-blush-50 rounded-2xl">
+        <aside className="p-6 border border-blush-200 bg-white rounded-2xl">
           {tips.length > 0 && (
             <div>
               <h2 className="text-xl font-bold text-blush-950">

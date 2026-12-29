@@ -143,7 +143,7 @@ export default function PortfolioGuide() {
         aria-controls={expanded ? "portfolio-guide-bubble" : undefined}
         onClick={() => setExpanded((open) => !open)}
         whileHover={reduceMotion ? undefined : { y: -3 }}
-        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-blush-200 bg-blush-50 shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-blush-300"
+        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-blush-200 bg-white shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-blush-300"
       >
         <PixelResearcher />
       </motion.button>

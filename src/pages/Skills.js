@@ -53,7 +53,7 @@ const technicalSkills = [
 function Skills() {
   return (
     <section className="w-full px-5">
-      <div className="max-w-6xl p-6 mx-auto border border-blush-100 bg-blush-50 rounded-2xl md:p-8">
+      <div className="max-w-6xl p-6 mx-auto border border-blush-100 bg-white rounded-2xl md:p-8">
         <h2 className="mb-6 text-4xl font-bold text-center text-ink-900 md:text-5xl">
           My Technical Skills
         </h2>

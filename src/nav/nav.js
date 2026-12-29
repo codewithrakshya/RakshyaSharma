@@ -31,7 +31,7 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`absolute top-0 left-0 z-30 w-full transition-opacity duration-300  border-b border-blush-200 bg-blush-50 `}
+      className={`absolute top-0 left-0 z-30 w-full transition-opacity duration-300  border-b border-blush-200 bg-white `}
     >
       <div className="relative flex items-center justify-center p-4">
         <Link

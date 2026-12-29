@@ -9,7 +9,7 @@ import {
 
 function Footer() {
   return (
-    <div className="flex justify-center pt-4 border-t border-blush-200 bg-blush-100 text-ink-800">
+    <div className="flex justify-center pt-4 border-t border-blush-200 bg-white text-ink-800">
       <footer className="flex flex-col items-center justify-around w-full md:flex-row">
         <h1 className="text-lg font-medium md:p-5">
           © {new Date().getFullYear()} Rakshya Sharma

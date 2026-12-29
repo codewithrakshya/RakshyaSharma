@@ -38,7 +38,7 @@ export default function VirtualLab() {
   }, []);
 
   return (
-    <main className="min-h-screen pt-24 pb-8 bg-blush-50">
+    <main className="min-h-screen pt-24 pb-8 bg-white">
       <Helmet>
         <title>Virtual Lab | Rakshya U. Sharma</title>
         <meta name="description" content="A public, illustrated tour of Rakshya Sharma's AI-assisted computational genomics workflow and human-led scientific review." />

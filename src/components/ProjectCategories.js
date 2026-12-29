@@ -151,7 +151,7 @@ function ProjectGrid({ items }) {
             {project.tech.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 text-sm font-medium text-blush-900 bg-blush-50 rounded-full"
+                className="px-3 py-1 text-sm font-medium text-blush-900 bg-white rounded-full"
               >
                 {tech}
               </span>

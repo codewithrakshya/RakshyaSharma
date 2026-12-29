@@ -75,7 +75,7 @@ const publications = [
 
 const Publications = () => {
   return (
-    <main className="min-h-screen px-6 pt-28 pb-20 bg-blush-50">
+    <main className="min-h-screen px-6 pt-28 pb-20 bg-white">
       <div className="max-w-5xl mx-auto">
         <div className="max-w-3xl">
           <p className="font-semibold tracking-widest text-blush-700 uppercase">

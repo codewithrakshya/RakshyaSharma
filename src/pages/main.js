@@ -25,7 +25,7 @@ const Main = () => {
       <Element name="experience" className="element">
         <Experience />
       </Element>
-      <Element name="skills" className="element py-16 bg-blush-50">
+      <Element name="skills" className="element py-16 bg-white">
         <Skills />
       </Element>
       <Element name="letsconnect" className="element">
