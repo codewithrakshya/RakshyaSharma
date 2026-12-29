@@ -14,15 +14,15 @@ const About = lazy(() => import("./pages/About"));
 
 const portfolioTheme = createTheme({
   palette: {
-    primary: { main: "#925879", dark: "#74405e", light: "#d28fb2", contrastText: "#ffffff" },
-    background: { default: "#fff8fb", paper: "#ffffff" },
-    text: { primary: "#452f40", secondary: "#705665" },
-    divider: "#eddde6",
+    primary: { main: "#995f70", dark: "#6e4050", light: "#c0919c", contrastText: "#ffffff" },
+    background: { default: "#faf0f1", paper: "#ffffff" },
+    text: { primary: "#402e35", secondary: "#6a5257" },
+    divider: "#e7d8db",
   },
   components: {
     MuiOutlinedInput: {
       styleOverrides: {
-        notchedOutline: { borderColor: "#ddc6d4" },
+        notchedOutline: { borderColor: "#d3bcc1" },
       },
     },
   },

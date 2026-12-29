@@ -4,18 +4,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Baby-pink surfaces and muted rose/plum accents, shared with the Virtual Lab.
+        // Muted dusty-rose surfaces with warm plum typography and accents.
         blush: {
-          50: "#fff8fb", 100: "#fbe9f3", 200: "#f4d5e6",
-          300: "#e7b1ce", 400: "#d28fb2", 500: "#b76d96",
-          600: "#a25d85", 700: "#8b4d72", 800: "#74405e",
-          900: "#63374f", 950: "#47283d",
+          50: "#faf0f1", 100: "#f1dde0", 200: "#e5c9ce",
+          300: "#d6acb5", 400: "#c0919c", 500: "#a97683",
+          600: "#995f70", 700: "#824c5d", 800: "#6e4050",
+          900: "#58323f", 950: "#402530",
         },
         ink: {
-          50: "#fbf5f8", 100: "#f5ebf1", 200: "#eddde6",
-          300: "#ddc6d4", 400: "#b49baa", 500: "#806978",
-          600: "#705665", 700: "#604858", 800: "#503a4a",
-          900: "#452f40", 950: "#30202c",
+          50: "#f9f3f3", 100: "#f2e8e9", 200: "#e7d8db",
+          300: "#d3bcc1", 400: "#b39ba1", 500: "#7d666b",
+          600: "#6a5257", 700: "#543d43", 800: "#49343b",
+          900: "#402e35", 950: "#2d1e24",
         },
       },
       fontFamily: {
