@@ -8,6 +8,7 @@ import BlogPost from "./pages/Blogs/BlogPost";
 const Main = lazy(() => import("./pages/main"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Publications = lazy(() => import("./pages/Publications"));
+const VirtualLab = lazy(() => import("./pages/VirtualLab"));
 const About = lazy(() => import("./pages/About"));
 
 function App() {
@@ -64,6 +65,7 @@ function App() {
             <Route path="/writing" element={<Blog />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/publications" element={<Publications />} />
+            <Route path="/virtual-lab" element={<VirtualLab />} />
           </Routes>
           <Footer />
         </Suspense>
