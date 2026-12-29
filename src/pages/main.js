@@ -1,6 +1,7 @@
 import React from "react";
 import { Element } from "react-scroll";
 import Home from "./Home";
+import PortfolioGuide from "./PortfolioGuide";
 import AIAvatar from "./AIAvatar";
 import About from "./About";
 import Letsconnect from "./Letsconnect";
@@ -13,6 +14,7 @@ const Main = () => {
     <div className="pt-20">
       <Element name="Home" className="element">
         <Home />
+        <PortfolioGuide />
       </Element>
       <Element name="ai-avatar" className="element">
         <AIAvatar />

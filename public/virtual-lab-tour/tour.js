@@ -2,32 +2,200 @@
 // This public page contains static illustrative data and canvas playback only.
 // It has no network requests, authentication, live agent integrations, or task APIs.
 const roles=[
-{id:"dot",name:"Dot",title:"Lab Manager",short:"Dot",badge:"COORDINATION",desc:"Turns research questions into scoped tasks, defines deliverables and tracks decisions. Routes each handoff to the appropriate specialist.",artifact:"Task brief · Scope, dependencies, acceptance criteria and approval points.",hair:"#46392d",skin:"#dda876",shirt:"#587b5c",style:1,x:82,y:92},
-{id:"lit",name:"Literature Scientist",title:"Literature Scientist",short:"Literature",badge:"EVIDENCE REVIEW",desc:"Finds relevant publications, checks source provenance and notes limitations before evidence informs a research design.",artifact:"Evidence matrix · Verified references, applicability, caveats and gaps.",hair:"#473329",skin:"#ad744f",shirt:"#b99050",style:2,x:228,y:92},
-{id:"stat",name:"Statistical Geneticist",title:"Statistical Geneticist",short:"Genetics",badge:"METHODS & ASSUMPTIONS",desc:"Specifies the estimand, model, covariates and sensitivity analyses. Distinguishes association, prediction and causal inference.",artifact:"Analysis specification · Model terms, assumptions and sensitivity checks.",hair:"#252f32",skin:"#dfa77d",shirt:"#607e91",style:0,x:372,y:92},
-{id:"eng",name:"Bioinformatics Engineer",title:"Bioinformatics Engineer",short:"Engineering",badge:"CODE & QUALITY CONTROL",desc:"Develops reproducible pipelines and tests their input validation, dependencies and outputs using permitted data.",artifact:"Reproducibility checklist · Versioned code, synthetic tests and QC.",hair:"#6a4b34",skin:"#c89263",shirt:"#577f73",style:0,x:518,y:92},
-{id:"write",name:"Scientific Writer",title:"Scientific Writer",short:"Writing",badge:"SCIENTIFIC COMMUNICATION",desc:"Connects each proposed claim with its evidence and drafts accurate scientific explanations. Keeps uncertainty and limitations visible.",artifact:"Claim-to-evidence outline · Draft language and evidence placeholders.",hair:"#362824",skin:"#edb78a",shirt:"#bd7773",style:2,x:82,y:323},
-{id:"review",name:"Independent Reviewer",title:"Independent Reviewer",short:"Review",badge:"CRITICAL EVALUATION",desc:"Challenges the design, provenance and interpretation. Flags unresolved concerns rather than accepting a result at face value.",artifact:"Review memo · Major concerns, minor concerns and suggested corrections.",hair:"#5a4b3d",skin:"#ab734f",shirt:"#8163a0",style:1,x:228,y:323},
-{id:"mentor",name:"Research Mentor",title:"Research Mentor",short:"Mentor",badge:"LEARNING & TEACH-BACK",desc:"Explains methods from first principles, tests understanding and helps the researcher defend assumptions and limitations.",artifact:"Learning prompt · Worked example and teach-back question.",hair:"#7b503b",skin:"#e1aa80",shirt:"#a57a4d",style:2,x:372,y:323},
-{id:"human",name:"Rakshya",title:"Researcher",short:"Researcher",badge:"FINAL SCIENTIFIC DECISION",desc:"Reviews the evidence, methods and limitations before making scientific decisions. The researcher is responsible for any real analysis or interpretation.",artifact:"Decision record · Approve, request changes or defer.",hair:"#2d2726",skin:"#c68759",shirt:"#37664c",style:2,x:518,y:323}
+  {
+    "id": "dot",
+    "name": "Dot",
+    "title": "Lab Manager",
+    "short": "Manager",
+    "trait": "My organized side",
+    "lens": "The part of me that turns ideas into a plan.",
+    "desc": "Keeps the research question, dependencies and approval points clear. Helps each specialist focus on a scoped deliverable.",
+    "artifact": "Task brief · Scope, acceptance criteria, dependencies and decisions.",
+    "hair": "#46392d",
+    "skin": "#dda876",
+    "shirt": "#587b5c",
+    "style": 1,
+    "x": 82,
+    "y": 92
+  },
+  {
+    "id": "lit",
+    "name": "Mira",
+    "title": "Literature Scientist",
+    "short": "Literature",
+    "trait": "My curious side",
+    "lens": "The part of me that keeps asking why.",
+    "desc": "Verifies publications, studies their methods and limitations, and follows questions that the existing evidence cannot yet answer.",
+    "artifact": "Evidence matrix · Sources, findings, applicability and unanswered questions.",
+    "hair": "#473329",
+    "skin": "#ad744f",
+    "shirt": "#b99050",
+    "style": 2,
+    "x": 228,
+    "y": 92
+  },
+  {
+    "id": "stat",
+    "name": "Sia",
+    "title": "Statistical Geneticist",
+    "short": "Genetics",
+    "trait": "My visionary side",
+    "lens": "The part of me that sees connections between research questions.",
+    "desc": "Turns scientific ideas into testable hypotheses. Specifies estimands, models, covariates and sensitivity analyses, while separating association from causation.",
+    "artifact": "Analysis specification · Model, assumptions, contrasts and sensitivity checks.",
+    "hair": "#252f32",
+    "skin": "#dfa77d",
+    "shirt": "#607e91",
+    "style": 0,
+    "x": 372,
+    "y": 92
+  },
+  {
+    "id": "eng",
+    "name": "Ari",
+    "title": "Bioinformatics Engineer",
+    "short": "Engineering",
+    "trait": "My builder side",
+    "lens": "The part of me that likes making things work.",
+    "desc": "Turns approved methods into reproducible pipelines, validates inputs and documents dependencies, code and quality checks.",
+    "artifact": "Reproducibility checklist · Versioned code, synthetic tests and QC.",
+    "hair": "#6a4b34",
+    "skin": "#c89263",
+    "shirt": "#577f73",
+    "style": 0,
+    "x": 518,
+    "y": 92
+  },
+  {
+    "id": "write",
+    "name": "Maya",
+    "title": "Scientific Writer",
+    "short": "Writing",
+    "trait": "My storytelling side",
+    "lens": "The part of me that wants science to make sense to other people.",
+    "desc": "Connects scientific statements to evidence and communicates methods, findings and uncertainty with precision.",
+    "artifact": "Claim-to-evidence outline · Draft language and evidence placeholders.",
+    "hair": "#362824",
+    "skin": "#edb78a",
+    "shirt": "#bd7773",
+    "style": 2,
+    "x": 82,
+    "y": 323
+  },
+  {
+    "id": "review",
+    "name": "Tia",
+    "title": "Independent Reviewer",
+    "short": "Review",
+    "trait": "My challenger side",
+    "lens": "The part of me that asks what could be wrong.",
+    "desc": "Challenges the design, assumptions and interpretation. Looks for bias, contradictory evidence and limitations before accepting a claim.",
+    "artifact": "Review memo · Major concerns, limitations and suggested corrections.",
+    "hair": "#5a4b3d",
+    "skin": "#ab734f",
+    "shirt": "#8163a0",
+    "style": 0,
+    "x": 228,
+    "y": 323
+  },
+  {
+    "id": "mentor",
+    "name": "Zia",
+    "title": "Research Mentor",
+    "short": "Mentor",
+    "trait": "My encouraging side",
+    "lens": "The part of me that enjoys learning, teaching and trying again.",
+    "desc": "Explains scientific methods from first principles, tests understanding and encourages honest, confident scientific reasoning.",
+    "artifact": "Learning prompt · Worked examples, active recall and teach-back.",
+    "hair": "#7b503b",
+    "skin": "#e1aa80",
+    "shirt": "#a57a4d",
+    "style": 2,
+    "x": 372,
+    "y": 323
+  },
+  {
+    "id": "human",
+    "name": "Rakshya",
+    "title": "Researcher",
+    "short": "Researcher",
+    "trait": "The human behind the lab",
+    "lens": "I bring these different perspectives together.",
+    "desc": "I remain responsible for the research question, scientific choices, evidence, interpretation and communication. The personas assist; I decide.",
+    "artifact": "Researcher review · Evaluate evidence, document limitations and decide next steps.",
+    "hair": "#2d2726",
+    "skin": "#c68759",
+    "shirt": "#37664c",
+    "style": 2,
+    "x": 518,
+    "y": 323
+  }
 ];
 const stageOrder=["dot","lit","stat","eng","review","write","mentor","human"];
 
 const sample=[
-["Let's define the research question.","Dot frames a hypothetical study of sex differences in polygenic-score associations and sets the scope."],
-["What does the existing evidence tell us?","The Literature Scientist identifies relevant evidence and notes gaps; no literature search is being performed here."],
-["Test the interaction, not two separate p-values.","The Statistical Geneticist proposes a model with a PRS-by-sex interaction, relevant covariates and sensitivity analyses."],
-["We need a reproducible plan and quality checks.","The Bioinformatics Engineer proposes synthetic test inputs, allele checks and reproducibility documentation. No analysis is executed."],
-["Could ancestry or sample imbalance affect interpretation?","The Independent Reviewer considers potential confounding, statistical power, multiple testing and limitations."],
-["Let's distinguish evidence from hypotheses.","The Scientific Writer proposes a methods outline with placeholders for the actual estimates and uncertainty."],
-["How would we explain the interaction coefficient?","The Research Mentor helps the researcher understand the model assumptions and interpret a possible null result."],
-["I'll review the evidence before making a decision.","The researcher retains final responsibility for scientific decisions. No real study or claim is approved in this example."]
+  [
+    "Let's turn this into a question we can actually answer.",
+    "Dot frames an illustrative study and defines the scope.",
+    "Define the question",
+    "Does a polygenic score associate differently with Alzheimer's disease by sex?",
+    "Specify the outcome and population"
+  ],
+  [
+    "Before we model it, what does the literature actually tell us?",
+    "Mira brings curiosity to the evidence and notes what remains unknown.",
+    "Review the evidence",
+    "Study the existing findings and their limits.",
+    "Check population, phenotype and prior methods"
+  ],
+  [
+    "A difference in p-values isn't a difference in effects. Let's test the interaction.",
+    "Sia converts the question into a testable model.",
+    "Specify the model",
+    "PRS + sex + PRS × sex + covariates",
+    "Outcome: Alzheimer’s disease status"
+  ],
+  [
+    "I want the quality checks to be reproducible before we trust the model.",
+    "Ari outlines synthetic inputs, allele checks and reproducibility documentation.",
+    "Plan quality checks",
+    "Validate allele alignment, missingness and score scaling.",
+    "Record versioned inputs and methods"
+  ],
+  [
+    "Could ancestry or sample imbalance explain what we're seeing?",
+    "Tia challenges possible confounding, power and interpretation.",
+    "Challenge the assumptions",
+    "Could ancestry structure, selection or power drive the result?",
+    "Review sensitivity analyses and multiplicity"
+  ],
+  [
+    "Let's say what the evidence supports, and no more.",
+    "Maya outlines clear reporting and avoids claiming a result before evidence exists.",
+    "Communicate the evidence",
+    "Report estimates, confidence intervals and limitations.",
+    "Separate hypotheses from findings"
+  ],
+  [
+    "Could we explain that interaction from first principles?",
+    "Zia makes sure the researcher can defend the analysis and learn from uncertainty.",
+    "Teach it back",
+    "What would a null PRS × sex interaction mean?",
+    "Distinguish association from causation"
+  ],
+  [
+    "I'll decide whether the methods and assumptions are ready for real analysis.",
+    "The researcher retains responsibility for scientific decisions. No actual study or claim is approved here.",
+    "Researcher review",
+    "What evidence and assumptions can I defend?",
+    "Record questions and limitations before proceeding"
+  ]
 ];
 const project="sex";const W=600,H=438;
 const $=id=>document.getElementById(id),ctx=$("office").getContext("2d"),pc=$("portrait").getContext("2d"),sc=$("speakerPortrait").getContext("2d");
 const byId=id=>roles.find(r=>r.id===id);
 let motion=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let meeting=false,playing=false,finished=false,selected="dot",speakerIndex=0,meetingStart=0,meetingEnd=0,timer=null;
+let meeting=false,playing=false,finished=false,selected="dot",speakerIndex=0,meetingStart=0,meetingEnd=0,timer=null,focused=false;
 // Original pixel-art office. A tiny logical canvas preserves hard-edged sprites at any display size.
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
 function line(c,x1,y1,x2,y2,col,lw=1){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.moveTo(Math.round(x1)+.5,Math.round(y1)+.5);c.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);c.stroke()}
@@ -112,8 +280,60 @@ function meetingPath(r,i){const seat=seats[i],home={x:r.x,y:r.y+48};
  return [home,{x:r.x,y:315},{x:300,y:315},{x:300,y:282},seat];
 }
 
+// View from the researcher's seat, toward the front wall and whiteboard.
+function meetingView(c,t){
+  rect(c,0,0,W,H,"#eed3e2");
+  rect(c,0,0,W,240,"#e8bcd5");rect(c,76,15,448,208,"#f5dce9");rect(c,76,218,448,6,"#bd88aa");
+  poly(c,[[0,0],[76,15],[76,222],[0,280]],"#d8ebea");poly(c,[[600,0],[524,15],[524,222],[600,280]],"#d8ebea");
+  for(const side of [-1,1]) {
+    const mirror=x=>side===1?600-x:x;
+    for(const yy of [37,100,161,223])line(c,mirror(5),yy,mirror(72),yy+8,"#b5a0b4",3);
+    for(const xx of [5,30,53,74])line(c,mirror(xx),5,mirror(xx),265-xx*.5,"#b49cb3",3);
+    for(const yy of [32,119,187]){line(c,mirror(13),yy+36,mirror(31),yy,"#ffffffb5",3);line(c,mirror(32),yy+54,mirror(57),yy+4,"#ffffffa0",2)}
+  }
+  rect(c,78,15,444,5,"#c58fab");rect(c,78,218,444,5,"#b98ba9");
+  // Whiteboard recessed frame, ledge, dry-erase markers and lamp.
+  rect(c,108,39,384,174,"#ae7d9d");rect(c,112,42,376,167,"#fffaf3");rect(c,116,46,368,159,"#fffef8");
+  rect(c,108,211,384,7,"#c69db4");rect(c,125,212,15,3,"#7d9d93");rect(c,146,212,12,3,"#b76b99");rect(c,164,212,20,3,"#9d798f");
+  rect(c,226,24,148,5,"#d3a5bd");rect(c,244,25,112,4,"#fff4db");
+  poly(c,[[0,280],[76,222],[524,222],[600,280],[600,438],[0,438]],"#e6c6b8");
+  for(let y=230;y<438;y+=18)line(c,0,y,600,y,"#d7b4a8",1);
+  for(let x=0;x<600;x+=70)line(c,300+(x-300)*.20,225,x,438,"#d1aba2",1);
+  plant(c,45,253,1.1);plant(c,555,253,1.1);
+  // Far-side seats and specialists sit behind the conference table.
+  const far=[{id:"lit",x:180,y:260},{id:"stat",x:300,y:260},{id:"eng",x:420,y:260}];
+  for(const a of far){const r=byId(a.id);chair(c,a.x,a.y+15,"#dba9c5");sprite(c,a.x,a.y-(motion&&r.id===stageOrder[speakerIndex]?Math.floor(t/380)%2:0),r,1.65);if(r.id===stageOrder[speakerIndex])rect(c,a.x-3,a.y-25,6,4,"#b85e95")}
+  // Conference tabletop drawn in perspective from the researcher's place.
+  poly(c,[[151,278],[449,278],[567,438],[33,438]],"#a98375");
+  poly(c,[[151,270],[449,270],[565,429],[35,429]],"#ead0b6");
+  poly(c,[[159,276],[441,276],[550,421],[50,421]],"#f5dec8");
+  line(c,51,421,550,421,"#c7a38e",3);
+  // Laptops, open books, cups and note paper on the shared table.
+  function book(x,y,w,h){rect(c,x,y,w,h,"#c38f9c");rect(c,x+2,y+2,w-4,h-4,"#fff7e5");rect(c,x+w/2,y+2,1,h-4,"#d3b5a4");for(let k=0;k<3;k++){rect(c,x+5,y+6+k*3,w/2-8,1,"#b2a0a2");rect(c,x+w/2+4,y+6+k*3,w/2-9,1,"#b2a0a2")}}
+  function mug(x,y){rect(c,x,y,10,13,"#faf3e8");rect(c,x+1,y+1,8,3,"#a37158");rect(c,x+10,y+3,4,6,"#faf3e8");rect(c,x+11,y+4,2,4,"#dbb7a9")}
+  book(204,286,46,23);book(350,287,45,24);mug(172,309);mug(416,309);
+  rect(c,275,282,50,29,"#50776a");rect(c,278,285,44,23,"#344e49");rect(c,282,289,36,15,"#a8cbb9");for(let i=0;i<5;i++)rect(c,285,291+i*2,16+i*3,1,"#537b70");rect(c,272,310,56,5,"#899c93");
+  const sideSeats=[{id:"dot",x:113,y:302,s:1.85},{id:"review",x:486,y:302,s:1.85},{id:"write",x:79,y:354,s:2.0},{id:"mentor",x:521,y:354,s:2.0}];
+  for(const a of sideSeats){const r=byId(a.id);chair(c,a.x,a.y+20,"#dba9c5");sprite(c,a.x,a.y-(motion&&r.id===stageOrder[speakerIndex]?Math.floor(t/380)%2:0),r,a.s);if(r.id===stageOrder[speakerIndex])rect(c,a.x-3,a.y-30,6,4,"#b85e95")}
+  // Researcher's own notebook and coffee at the bottom of the view.
+  book(248,365,104,53);mug(368,391);rect(c,358,377,3,33,"#946280");rect(c,358,377,3,4,"#d9adbb");
+  rect(c,0,432,600,6,"#b98a7f");
+}
+function setFocus(value){
+  if(value===focused)return;focused=value;
+  $("scene").classList.toggle("focused",focused);$("whiteboard").hidden=!focused;$("hotspots").hidden=focused;$("room").hidden=focused;
+  $("sceneTitle").textContent=focused?"Inside the huddle room":"Meet my research personas";
+  $("sceneEyebrow").textContent=focused?"Researcher’s-eye view":"The virtual office";
+  $("wideView").hidden=!focused;
+  $("cameraView").hidden=!focused;
+  $("bubble").hidden=!meeting||focused;
+  $("office").setAttribute("aria-label",focused?"First-person illustration from the researcher's seat facing the whiteboard and the seven specialist personas seated around the conference table":"Original pixel-art office with eight workstations, a huddle room, and a whiteboard");
+}
 function frame(t){
-  ctx.imageSmoothingEnabled=false;floor(ctx);huddleRoom(ctx,t);
+  ctx.imageSmoothingEnabled=false;
+  const shouldFocus=meeting&&(!motion||t-meetingStart>=1950);setFocus(shouldFocus);
+  if(focused){meetingView(ctx,t);requestAnimationFrame(frame);return;}
+  floor(ctx);huddleRoom(ctx,t);
   roles.forEach((r,i)=>desk(ctx,r,i,false,t));
   const returning=meetingEnd>0&&t-meetingEnd<1850;
   if(meeting||returning){
@@ -134,33 +354,34 @@ function chooseRole(id){selected=id;render()}
 function build(){
   for(const r of roles){
     const b=document.createElement("button");b.className="desk";b.dataset.role=r.id;b.style.left=r.x/W*100+"%";b.style.top=(r.y+26)/H*100+"%";b.setAttribute("aria-label","Meet "+r.title);
-    const name=document.createElement("span");name.className="nameplate";name.textContent=r.id==="dot"?"Dot · Manager":r.id==="human"?"Rakshya · Researcher":r.title;b.append(name);b.addEventListener("click",()=>chooseRole(r.id));$("hotspots").append(b);
-    const profile=document.createElement("button");profile.dataset.role=r.id;profile.setAttribute("aria-label","Profile: "+r.title);const icon=document.createElement("span");icon.className="team-icon";icon.setAttribute("aria-hidden","true");profile.append(icon,document.createTextNode(r.id==="dot"?"Dot · Lab Manager":r.id==="human"?"Rakshya · Researcher":r.title));profile.addEventListener("click",()=>chooseRole(r.id));$("team").append(profile);
+    const name=document.createElement("span");name.className="nameplate";name.textContent=r.name+" · "+r.short;name.style.setProperty("--persona",r.shirt);b.append(name);b.addEventListener("click",()=>chooseRole(r.id));$("hotspots").append(b);
+    const profile=document.createElement("button");profile.dataset.role=r.id;profile.setAttribute("aria-label","Profile: "+r.title);const icon=document.createElement("span");icon.className="team-icon";icon.setAttribute("aria-hidden","true");icon.style.background=r.shirt;profile.append(icon,document.createTextNode(r.name+" · "+r.short));profile.addEventListener("click",()=>chooseRole(r.id));$("team").append(profile);
   }
 }
 function render(){
   const r=byId(selected),speaker=byId(stageOrder[speakerIndex]);
-  $("profileRole").textContent=r.badge;$("profileName").textContent=r.name;$("profileDesc").textContent=r.desc;$("profileArtifact").textContent=r.artifact;fillPortrait(r,pc);
+  $("profileRole").textContent=r.title;$("profileName").textContent=r.name;$("profileTrait").textContent=r.trait;$("profileLens").textContent=r.lens;$("profileDesc").textContent=r.desc;$("profileArtifact").textContent=r.artifact;fillPortrait(r,pc);
   for(const b of document.querySelectorAll("[data-role]")){b.classList.toggle("selected",b.dataset.role===selected);b.classList.toggle("active",meeting&&b.dataset.role===speaker.id);b.setAttribute("aria-pressed",String(b.dataset.role===selected))}
   $("play").textContent=playing?"Ⅱ Pause playback":meeting?"▶ Resume playback":finished?"↻ Replay sample meeting":"▶ Watch sample meeting";
   $("room").classList.toggle("active",meeting);$("room").querySelector("span").textContent=meeting?"Sample meeting":"Huddle room";$("room").setAttribute("aria-label",meeting?"View the sample meeting":"Watch a scripted sample meeting");
-  $("sceneStatus").textContent=meeting?"Illustration · "+speaker.short+" speaking":finished?"Sample meeting complete":"Explore the specialists";
+  $("sceneStatus").textContent=meeting?"Illustration · "+speaker.name+" speaking":finished?"Sample meeting complete":"Explore the personas";
   $("motion").textContent=motion?"Motion on":"Motion off";$("motion").setAttribute("aria-pressed",String(motion));
   $("advance").disabled=!meeting||speakerIndex>=7;$("return").disabled=!meeting;
   $("meetingDetail").hidden=!meeting&&!finished;$("meetingHint").hidden=meeting||finished;
   $("speakerCount").textContent=meeting?(speakerIndex+1)+" / 8":finished?"Complete":"Ready to watch";
   const count=meeting?speakerIndex+1:finished?8:0;$("meter").style.width=(count/8*100)+"%";document.querySelector(".meter").setAttribute("aria-valuenow",count);
   if(meeting||finished){$("speakerName").textContent=speaker.name;fillPortrait(speaker,sc);$("speakerQuote").textContent=sample[speakerIndex][0];$("speakerNote").textContent=finished?"The example meeting has concluded. This tour contains no live agents, study results, or real approvals.":sample[speakerIndex][1]}
-  const bubble=$("bubble");bubble.hidden=!meeting;if(meeting){const seat=seats[roles.indexOf(speaker)];bubble.textContent=sample[speakerIndex][0];bubble.style.left=Math.max(23,Math.min(77,seat.x/W*100))+"%";bubble.style.top=176/H*100+"%"}
+  $("boardSpeaker").textContent=speaker.name+" · "+speaker.title; $("boardHeading").textContent=sample[speakerIndex][2];$("boardMain").textContent=sample[speakerIndex][3];$("boardNote").textContent=sample[speakerIndex][4];$("boardStep").textContent=(speakerIndex+1)+"/8";
+  const bubble=$("bubble");bubble.hidden=!meeting||focused;if(meeting){const seat=seats[roles.indexOf(speaker)];bubble.textContent=sample[speakerIndex][0];bubble.style.left=Math.max(23,Math.min(77,seat.x/W*100))+"%";bubble.style.top=176/H*100+"%"}
 }
 function cancelTimer(){clearTimeout(timer);timer=null}
-function schedule(){cancelTimer();if(playing)timer=setTimeout(()=>{if(speakerIndex===7){finish()}else{speakerIndex++;render();schedule()}},5200)}
-function start(){cancelTimer();meeting=true;playing=true;finished=false;speakerIndex=0;meetingStart=performance.now();meetingEnd=0;render();schedule()}
-function finish(){cancelTimer();playing=false;meeting=false;finished=true;meetingEnd=performance.now();render()}
-function stop(){cancelTimer();playing=false;meeting=false;finished=false;meetingEnd=performance.now();speakerIndex=0;render()}
+function schedule(){cancelTimer();if(playing)timer=setTimeout(()=>{if(speakerIndex===7){finish()}else{speakerIndex++;render();schedule()}},6500)}
+function start(){cancelTimer();setFocus(false);meeting=true;playing=true;finished=false;speakerIndex=0;meetingStart=performance.now();meetingEnd=0;render();schedule()}
+function finish(){cancelTimer();playing=false;meeting=false;setFocus(false);finished=true;meetingEnd=performance.now();render()}
+function stop(){cancelTimer();playing=false;meeting=false;setFocus(false);finished=false;meetingEnd=performance.now();speakerIndex=0;render()}
 $("play").addEventListener("click",()=>{if(playing){playing=false;cancelTimer();render()}else if(meeting){playing=true;render();schedule()}else start()});
 $("room").addEventListener("click",()=>{if(!meeting)start();else $("meetingDetail").scrollIntoView({block:"nearest",behavior:motion?"smooth":"auto"})});
 $("motion").addEventListener("click",()=>{motion=!motion;render()});
 $("advance").addEventListener("click",()=>{if(meeting&&speakerIndex<7){speakerIndex++;render();schedule()}});
-$("return").addEventListener("click",stop);
+$("return").addEventListener("click",stop);$("wideView").addEventListener("click",stop);
 build();render();requestAnimationFrame(frame);
