@@ -51,7 +51,7 @@ function EducationSection() {
                 variants={cardVariants}
                 className={`flex items-center w-full max-w-3xl `}
               >
-                <div className="flex items-center justify-center flex-shrink-0 w-28 h-28 p-2 bg-white border border-ink-200 rounded-2xl">
+                <div className="flex items-center justify-center flex-shrink-0 w-28 h-28 p-2 bg-white border border-gray-200 rounded-2xl">
                   <img
                     src={exp.logo}
                     draggable="false"

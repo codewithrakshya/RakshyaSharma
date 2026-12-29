@@ -110,8 +110,8 @@ const About = () => {
                 research mentorship and scientific communication complement my
                 work in biomedical data science and statistical genetics.
               </p>
-              <div className="p-5 mt-3 border border-blush-100 bg-white rounded-2xl">
-                <h3 className="mb-3 text-xl font-bold text-blush-950">
+              <div className="p-5 mt-3 border border-indigo-100 bg-indigo-50 rounded-2xl">
+                <h3 className="mb-3 text-xl font-bold text-indigo-950">
                   Current Focus
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -138,7 +138,7 @@ const About = () => {
                   ].map((focus) => (
                     <span
                       key={focus}
-                      className="px-3 py-1 text-sm font-semibold text-blush-900 bg-white rounded-full"
+                      className="px-3 py-1 text-sm font-semibold text-indigo-900 bg-white rounded-full"
                     >
                       {focus}
                     </span>

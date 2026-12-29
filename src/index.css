@@ -28,8 +28,6 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: #ffffff;
-  color: #58323f;
   overflow: visible;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantaloupe", "Fira Sans", "Droid Sans", "Helvetica Neue",
@@ -41,12 +39,4 @@ body {
 #root,
 .App {
   min-height: 100vh;
-}
-
-/* Match native selection and keyboard interaction to the lab palette. */
-::selection { background: #e5c9ce; color: #402530; }
-
-/* Brand recolor is non-destructive: the original monogram image is retained. */
-.portfolio-rose-logo {
-  filter: url("#portfolio-rose-logo");
 }

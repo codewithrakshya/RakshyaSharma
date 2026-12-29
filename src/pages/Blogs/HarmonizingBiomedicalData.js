@@ -3,17 +3,17 @@ import React from "react";
 const HarmonizingBiomedicalData = () => {
   return (
     <article className="max-w-4xl min-h-screen px-6 pt-28 pb-16 mx-auto">
-      <p className="font-semibold tracking-widest text-blush-700 uppercase">
+      <p className="font-semibold tracking-widest text-indigo-700 uppercase">
         Data Analysis
       </p>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl">
         A Practical Approach to Harmonizing Biomedical Data
       </h1>
-      <p className="mt-3 text-ink-500">
+      <p className="mt-3 text-gray-500">
         July 2026 · Rakshya Sharma
       </p>
 
-      <div className="mt-10 space-y-7 text-lg leading-relaxed text-ink-700">
+      <div className="mt-10 space-y-7 text-lg leading-relaxed text-gray-700">
         <p>
           Combining clinical, phenotype, biomarker, and genomic datasets often
           requires more work than the final statistical analysis. Variables
@@ -21,30 +21,30 @@ const HarmonizingBiomedicalData = () => {
           systems, or collection windows across studies.
         </p>
 
-        <aside className="p-6 border border-blush-200 bg-white rounded-2xl">
-          <h2 className="text-xl font-bold text-blush-950">Practical tips</h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+        <aside className="p-6 border border-indigo-200 bg-indigo-50 rounded-2xl">
+          <h2 className="text-xl font-bold text-indigo-950">Practical tips</h2>
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Build a data dictionary before combining variables.</li>
             <li>Preserve raw fields and document every transformation.</li>
           </ul>
-          <h2 className="mt-5 text-xl font-bold text-blush-950">
+          <h2 className="mt-5 text-xl font-bold text-indigo-950">
             Learning outcomes
           </h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Recognize differences in definitions, units, coding, and collection windows.</li>
             <li>Use merge diagnostics and distribution checks to identify data-quality problems.</li>
           </ul>
-          <h2 className="mt-5 text-xl font-bold text-blush-950">
+          <h2 className="mt-5 text-xl font-bold text-indigo-950">
             Where this is useful
           </h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Combining clinical, phenotype, biomarker, genomic, EHR, or cohort datasets.</li>
             <li>Preparing multi-study data for pooled analyses and reproducible modeling.</li>
           </ul>
         </aside>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Begin with a data dictionary
           </h2>
           <p>
@@ -56,7 +56,7 @@ const HarmonizingBiomedicalData = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Standardize identifiers carefully
           </h2>
           <p>
@@ -68,7 +68,7 @@ const HarmonizingBiomedicalData = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Make transformations explicit
           </h2>
           <p>
@@ -80,7 +80,7 @@ const HarmonizingBiomedicalData = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Validate before modeling
           </h2>
           <p>

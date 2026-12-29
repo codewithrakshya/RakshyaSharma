@@ -1,7 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Helmet from "react-helmet";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Navigation from "./nav/nav";
 import Footer from "./pages/Footer";
 import Blog from "./pages/Blogs/Blog";
@@ -12,43 +11,9 @@ const Publications = lazy(() => import("./pages/Publications"));
 const VirtualLab = lazy(() => import("./pages/VirtualLab"));
 const About = lazy(() => import("./pages/About"));
 
-const portfolioTheme = createTheme({
-  palette: {
-    primary: { main: "#995f70", dark: "#6e4050", light: "#c0919c", contrastText: "#ffffff" },
-    background: { default: "#ffffff", paper: "#ffffff" },
-    text: { primary: "#58323f", secondary: "#795260" },
-    divider: "#e7d8db",
-  },
-  components: {
-    MuiOutlinedInput: {
-      styleOverrides: {
-        notchedOutline: { borderColor: "#d3bcc1" },
-      },
-    },
-  },
-});
-
 function App() {
   return (
-    <ThemeProvider theme={portfolioTheme}>
-    <div className="App font-poppins bg-white text-ink-900">
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
-        <defs>
-          <filter id="portfolio-rose-logo" colorInterpolationFilters="sRGB">
-            {/* Retain the monogram artwork, with a white field and plum lettering. */}
-            <feColorMatrix type="matrix" values="
-              0.3865 1.3004 0.1313 0 -0.5
-              0.3865 1.3004 0.1313 0 -0.5
-              0.3865 1.3004 0.1313 0 -0.5
-              0 0 0 1 0" />
-            <feColorMatrix type="matrix" values="
-              -0.5686 0 0 0 1
-              -0.7490 0 0 0 1
-              -0.6863 0 0 0 1
-              0 0 0 1 0" />
-          </filter>
-        </defs>
-      </svg>
+    <div className="App font-poppins">
       <Helmet>
         <title>Rakshya Sharma | Bioinformatician</title>
         <meta
@@ -106,7 +71,6 @@ function App() {
         </Suspense>
       </BrowserRouter>
     </div>
-    </ThemeProvider>
   );
 }
 

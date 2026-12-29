@@ -90,7 +90,7 @@ function ExperienceSection() {
                 className="flex items-start w-full max-w-3xl py-4"
               >
                 {exp.logo ? (
-                  <div className="flex items-center justify-center flex-shrink-0 w-28 h-28 p-3 bg-white border border-ink-200 rounded-2xl">
+                  <div className="flex items-center justify-center flex-shrink-0 w-28 h-28 p-3 bg-white border border-gray-200 rounded-2xl">
                     <img
                       src={exp.logo}
                       draggable="false"
@@ -101,7 +101,7 @@ function ExperienceSection() {
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="flex items-center justify-center flex-shrink-0 w-28 h-28 text-lg font-bold text-white transition-transform duration-300 bg-ink-800 rounded-2xl hover:scale-105"
+                    className="flex items-center justify-center flex-shrink-0 w-28 h-28 text-lg font-bold text-white transition-transform duration-300 bg-slate-800 rounded-2xl hover:scale-105"
                   >
                     {exp.mark}
                   </div>
@@ -113,7 +113,7 @@ function ExperienceSection() {
                   <p className="mt-1 text-lg ">
                     {exp.startDate} - {exp.endDate}
                   </p>
-                  <ul className="mt-3 space-y-1 text-sm leading-relaxed text-ink-600 list-disc list-inside">
+                  <ul className="mt-3 space-y-1 text-sm leading-relaxed text-gray-600 list-disc list-inside">
                     {exp.highlights.map((highlight) => (
                       <li key={highlight}>{highlight}</li>
                     ))}

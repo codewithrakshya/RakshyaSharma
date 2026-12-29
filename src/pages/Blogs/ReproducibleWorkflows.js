@@ -3,17 +3,17 @@ import React from "react";
 const ReproducibleWorkflows = () => {
   return (
     <article className="max-w-4xl min-h-screen px-6 pt-28 pb-16 mx-auto">
-      <p className="font-semibold tracking-widest text-blush-700 uppercase">
+      <p className="font-semibold tracking-widest text-indigo-700 uppercase">
         Scientific Computing
       </p>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl">
         Building Reproducible Bioinformatics Workflows
       </h1>
-      <p className="mt-3 text-ink-500">
+      <p className="mt-3 text-gray-500">
         July 2026 · Rakshya Sharma
       </p>
 
-      <div className="mt-10 space-y-7 text-lg leading-relaxed text-ink-700">
+      <div className="mt-10 space-y-7 text-lg leading-relaxed text-gray-700">
         <p>
           A bioinformatics analysis is more valuable when another researcher
           can understand it, rerun it, and obtain the same result. As datasets
@@ -21,30 +21,30 @@ const ReproducibleWorkflows = () => {
           collection of scripts in the right order.
         </p>
 
-        <aside className="p-6 border border-blush-200 bg-white rounded-2xl">
-          <h2 className="text-xl font-bold text-blush-950">Practical tips</h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+        <aside className="p-6 border border-indigo-200 bg-indigo-50 rounded-2xl">
+          <h2 className="text-xl font-bold text-indigo-950">Practical tips</h2>
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Keep configuration separate from code and make dependencies explicit.</li>
             <li>Version software environments, parameters, and reference resources.</li>
           </ul>
-          <h2 className="mt-5 text-xl font-bold text-blush-950">
+          <h2 className="mt-5 text-xl font-bold text-indigo-950">
             Learning outcomes
           </h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Understand how dependency graphs make analyses reproducible and efficient.</li>
             <li>Recognize why logging, validation, and environment capture are part of scientific rigor.</li>
           </ul>
-          <h2 className="mt-5 text-xl font-bold text-blush-950">
+          <h2 className="mt-5 text-xl font-bold text-indigo-950">
             Where this is useful
           </h2>
-          <ul className="mt-3 space-y-2 list-disc list-inside text-blush-950">
+          <ul className="mt-3 space-y-2 list-disc list-inside text-indigo-950">
             <li>Bioinformatics pipelines that must run consistently across laptops and clusters.</li>
             <li>Collaborative analyses that need to be rerun, audited, or extended later.</li>
           </ul>
         </aside>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Describe the workflow as a dependency graph
           </h2>
           <p>
@@ -57,7 +57,7 @@ const ReproducibleWorkflows = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Separate configuration from code
           </h2>
           <p>
@@ -69,7 +69,7 @@ const ReproducibleWorkflows = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Capture the computational environment
           </h2>
           <p>
@@ -81,7 +81,7 @@ const ReproducibleWorkflows = () => {
         </section>
 
         <section>
-          <h2 className="mb-3 text-2xl font-bold text-ink-900">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900">
             Treat validation as part of the pipeline
           </h2>
           <p>

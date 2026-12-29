@@ -115,23 +115,23 @@ export default function PortfolioGuide() {
             exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95, y: 6 }}
             transition={{ duration: reduceMotion ? 0 : 0.2 }}
             style={{ width: "min(300px, calc(100vw - 2rem))" }}
-            className="relative rounded-2xl border border-blush-200 bg-white p-4 text-left shadow-xl"
+            className="relative rounded-2xl border border-indigo-200 bg-white p-4 text-left shadow-xl"
           >
-            <span aria-hidden="true" className="absolute right-6 -bottom-1.5 w-3 h-3 rotate-45 border-b border-r border-blush-200 bg-white" />
+            <span aria-hidden="true" className="absolute right-6 -bottom-1.5 w-3 h-3 rotate-45 border-b border-r border-indigo-200 bg-white" />
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blush-700">Rakshya</span>
-              <button type="button" className="rounded-full p-1 text-ink-500 hover:bg-blush-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-400" onClick={() => setExpanded(false)} aria-label="Minimize portfolio guide">
+              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">Rakshya</span>
+              <button type="button" className="rounded-full p-1 text-gray-500 hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" onClick={() => setExpanded(false)} aria-label="Minimize portfolio guide">
                 <HiXMark className="w-5 h-5" />
               </button>
             </div>
-            <p aria-live="polite" className="mt-2 leading-relaxed text-sm font-medium text-ink-800">{greeting.message}</p>
+            <p aria-live="polite" className="mt-2 leading-relaxed text-sm font-medium text-gray-800">{greeting.message}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {greeting.to ? (
-                <Link className="inline-flex rounded-full bg-blush-800 px-3 py-2 text-sm font-semibold text-white hover:bg-blush-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-400" to={greeting.to} onClick={() => setExpanded(false)}>{greeting.label}</Link>
+                <Link className="inline-flex rounded-full bg-indigo-800 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" to={greeting.to} onClick={() => setExpanded(false)}>{greeting.label}</Link>
               ) : (
-                <button className="rounded-full bg-blush-800 px-3 py-2 text-sm font-semibold text-white hover:bg-blush-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-400" type="button" onClick={openSection}>{greeting.label}</button>
+                <button className="rounded-full bg-indigo-800 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" type="button" onClick={openSection}>{greeting.label}</button>
               )}
-              <button type="button" className="px-2 py-2 text-sm font-semibold text-blush-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 rounded-md" onClick={() => setIndex((n) => (n + 1) % greetings.length)}>Next</button>
+              <button type="button" className="px-2 py-2 text-sm font-semibold text-indigo-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md" onClick={() => setIndex((n) => (n + 1) % greetings.length)}>Next</button>
             </div>
           </motion.div>
         )}
@@ -143,7 +143,7 @@ export default function PortfolioGuide() {
         aria-controls={expanded ? "portfolio-guide-bubble" : undefined}
         onClick={() => setExpanded((open) => !open)}
         whileHover={reduceMotion ? undefined : { y: -3 }}
-        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-blush-200 bg-white shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-blush-300"
+        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-indigo-200 bg-indigo-50 shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
       >
         <PixelResearcher />
       </motion.button>
