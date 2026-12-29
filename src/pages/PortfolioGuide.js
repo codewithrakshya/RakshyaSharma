@@ -8,22 +8,22 @@ import { HiXMark } from "react-icons/hi2";
 // This guide does not represent live AI activity or connect to the private lab.
 const greetings = [
   {
-    message: "Hi! Welcome to my little corner of computational genomics. Want to see how my research mind works?",
+    message: "Hi, I’m Rakshya! Curious how I work? Come meet my virtual lab.",
     label: "Meet my virtual lab",
     to: "/virtual-lab",
   },
   {
-    message: "I'm curious about how genetics and biological context shape disease risk. Take a look at the projects behind those questions.",
+    message: "I study how genetics and biological context shape disease risk.",
     label: "Explore my research",
     to: "/portfolio",
   },
   {
-    message: "Prefer reading the science? My publications and preprints are all together here.",
+    message: "Want to read the science? Here are my publications.",
     label: "See publications",
     to: "/publications",
   },
   {
-    message: "Have a question about my background, research or technical skills? You can try my existing public AI portfolio guide.",
+    message: "Curious about my background or research? Ask my AI guide.",
     label: "Ask Rakshya AI",
     section: "ai-avatar",
   },
@@ -119,7 +119,7 @@ export default function PortfolioGuide() {
           >
             <span aria-hidden="true" className="absolute right-6 -bottom-1.5 w-3 h-3 rotate-45 border-b border-r border-rose-200 bg-white" />
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">My portfolio guide</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">Rakshya</span>
               <button type="button" className="rounded-full p-1 text-gray-500 hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400" onClick={() => setExpanded(false)} aria-label="Minimize portfolio guide">
                 <HiXMark className="w-5 h-5" />
               </button>

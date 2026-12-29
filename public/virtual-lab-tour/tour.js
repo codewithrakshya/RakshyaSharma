@@ -8,9 +8,7 @@ const roles=[
     "title": "Lab Manager",
     "short": "Manager",
     "trait": "My organized side",
-    "lens": "The part of me that turns ideas into a plan.",
-    "desc": "Keeps the research question, dependencies and approval points clear. Helps each specialist focus on a scoped deliverable.",
-    "artifact": "Task brief · Scope, acceptance criteria, dependencies and decisions.",
+    "desc": "Turns ideas into plans, keeps tasks organized, and tracks decisions.",
     "hair": "#46392d",
     "skin": "#dda876",
     "shirt": "#587b5c",
@@ -24,9 +22,7 @@ const roles=[
     "title": "Literature Scientist",
     "short": "Literature",
     "trait": "My curious side",
-    "lens": "The part of me that keeps asking why.",
-    "desc": "Verifies publications, studies their methods and limitations, and follows questions that the existing evidence cannot yet answer.",
-    "artifact": "Evidence matrix · Sources, findings, applicability and unanswered questions.",
+    "desc": "Reads the literature, checks evidence, and asks what is still unknown.",
     "hair": "#473329",
     "skin": "#ad744f",
     "shirt": "#b99050",
@@ -40,9 +36,7 @@ const roles=[
     "title": "Statistical Geneticist",
     "short": "Genetics",
     "trait": "My visionary side",
-    "lens": "The part of me that sees connections between research questions.",
-    "desc": "Turns scientific ideas into testable hypotheses. Specifies estimands, models, covariates and sensitivity analyses, while separating association from causation.",
-    "artifact": "Analysis specification · Model, assumptions, contrasts and sensitivity checks.",
+    "desc": "Connects ideas to testable hypotheses and sound statistical models.",
     "hair": "#252f32",
     "skin": "#dfa77d",
     "shirt": "#607e91",
@@ -56,9 +50,7 @@ const roles=[
     "title": "Bioinformatics Engineer",
     "short": "Engineering",
     "trait": "My builder side",
-    "lens": "The part of me that likes making things work.",
-    "desc": "Turns approved methods into reproducible pipelines, validates inputs and documents dependencies, code and quality checks.",
-    "artifact": "Reproducibility checklist · Versioned code, synthetic tests and QC.",
+    "desc": "Builds reproducible research pipelines and checks data quality.",
     "hair": "#6a4b34",
     "skin": "#c89263",
     "shirt": "#577f73",
@@ -72,9 +64,7 @@ const roles=[
     "title": "Scientific Writer",
     "short": "Writing",
     "trait": "My storytelling side",
-    "lens": "The part of me that wants science to make sense to other people.",
-    "desc": "Connects scientific statements to evidence and communicates methods, findings and uncertainty with precision.",
-    "artifact": "Claim-to-evidence outline · Draft language and evidence placeholders.",
+    "desc": "Makes complex science clear without overstating the evidence.",
     "hair": "#362824",
     "skin": "#edb78a",
     "shirt": "#bd7773",
@@ -88,9 +78,7 @@ const roles=[
     "title": "Independent Reviewer",
     "short": "Review",
     "trait": "My challenger side",
-    "lens": "The part of me that asks what could be wrong.",
-    "desc": "Challenges the design, assumptions and interpretation. Looks for bias, contradictory evidence and limitations before accepting a claim.",
-    "artifact": "Review memo · Major concerns, limitations and suggested corrections.",
+    "desc": "Questions assumptions, identifies bias, and challenges conclusions.",
     "hair": "#5a4b3d",
     "skin": "#ab734f",
     "shirt": "#8163a0",
@@ -104,9 +92,7 @@ const roles=[
     "title": "Research Mentor",
     "short": "Mentor",
     "trait": "My encouraging side",
-    "lens": "The part of me that enjoys learning, teaching and trying again.",
-    "desc": "Explains scientific methods from first principles, tests understanding and encourages honest, confident scientific reasoning.",
-    "artifact": "Learning prompt · Worked examples, active recall and teach-back.",
+    "desc": "Explains concepts, builds understanding, and encourages learning.",
     "hair": "#7b503b",
     "skin": "#e1aa80",
     "shirt": "#a57a4d",
@@ -120,9 +106,7 @@ const roles=[
     "title": "Researcher",
     "short": "Researcher",
     "trait": "The human behind the lab",
-    "lens": "I bring these different perspectives together.",
-    "desc": "I remain responsible for the research question, scientific choices, evidence, interpretation and communication. The personas assist; I decide.",
-    "artifact": "Researcher review · Evaluate evidence, document limitations and decide next steps.",
+    "desc": "Brings these perspectives together and makes the scientific decisions.",
     "hair": "#2d2726",
     "skin": "#c68759",
     "shirt": "#37664c",
@@ -319,13 +303,19 @@ function meetingView(c,t){
   book(248,365,104,53);mug(368,391);rect(c,358,377,3,33,"#946280");rect(c,358,377,3,4,"#d9adbb");
   rect(c,0,432,600,6,"#b98a7f");
 }
+const huddleLabels={lit:[180,235],stat:[300,235],eng:[420,235],dot:[113,273],review:[486,273],write:[79,323],mentor:[521,323]};
+function positionMeetingName(){
+  const label=$("meetingName"),pos=huddleLabels[selected];
+  label.hidden=!focused||!pos;
+  if(pos){label.textContent=byId(selected).name;label.style.left=pos[0]/W*100+"%";label.style.top=pos[1]/H*100+"%";}
+}
 function setFocus(value){
   if(value===focused)return;focused=value;
   $("scene").classList.toggle("focused",focused);$("whiteboard").hidden=!focused;$("hotspots").hidden=focused;$("room").hidden=focused;
-  $("sceneTitle").textContent=focused?"Inside the huddle room":"Meet my research personas";
+  $("sceneTitle").textContent=focused?"Inside the huddle room":"Meet the team";
   $("sceneEyebrow").textContent=focused?"Researcher’s-eye view":"The virtual office";
   $("wideView").hidden=!focused;
-  $("cameraView").hidden=!focused;
+  $("cameraView").hidden=!focused;positionMeetingName();
   $("bubble").hidden=!meeting||focused;
   $("office").setAttribute("aria-label",focused?"First-person illustration from the researcher's seat facing the whiteboard and the seven specialist personas seated around the conference table":"Original pixel-art office with eight workstations, a huddle room, and a whiteboard");
 }
@@ -354,23 +344,23 @@ function chooseRole(id){selected=id;render()}
 function build(){
   for(const r of roles){
     const b=document.createElement("button");b.className="desk";b.dataset.role=r.id;b.style.left=r.x/W*100+"%";b.style.top=(r.y+26)/H*100+"%";b.setAttribute("aria-label","Meet "+r.title);
-    const name=document.createElement("span");name.className="nameplate";name.textContent=r.name+" · "+r.short;name.style.setProperty("--persona",r.shirt);b.append(name);b.addEventListener("click",()=>chooseRole(r.id));$("hotspots").append(b);
+    const name=document.createElement("span");name.className="nameplate";name.textContent=r.name;name.style.setProperty("--persona",r.shirt);b.append(name);b.addEventListener("click",()=>chooseRole(r.id));$("hotspots").append(b);
     const profile=document.createElement("button");profile.dataset.role=r.id;profile.setAttribute("aria-label","Profile: "+r.title);const icon=document.createElement("span");icon.className="team-icon";icon.setAttribute("aria-hidden","true");icon.style.background=r.shirt;profile.append(icon,document.createTextNode(r.name+" · "+r.short));profile.addEventListener("click",()=>chooseRole(r.id));$("team").append(profile);
   }
 }
 function render(){
-  const r=byId(selected),speaker=byId(stageOrder[speakerIndex]);
-  $("profileRole").textContent=r.title;$("profileName").textContent=r.name;$("profileTrait").textContent=r.trait;$("profileLens").textContent=r.lens;$("profileDesc").textContent=r.desc;$("profileArtifact").textContent=r.artifact;fillPortrait(r,pc);
+  const r=byId(selected),speaker=byId(stageOrder[speakerIndex]);$("scene").classList.toggle("meeting",meeting);
+  $("profileRole").textContent=r.title;$("profileName").textContent=r.name;$("profileTrait").textContent=r.trait;$("profileDesc").textContent=r.desc;fillPortrait(r,pc);positionMeetingName();
   for(const b of document.querySelectorAll("[data-role]")){b.classList.toggle("selected",b.dataset.role===selected);b.classList.toggle("active",meeting&&b.dataset.role===speaker.id);b.setAttribute("aria-pressed",String(b.dataset.role===selected))}
   $("play").textContent=playing?"Ⅱ Pause playback":meeting?"▶ Resume playback":finished?"↻ Replay sample meeting":"▶ Watch sample meeting";
   $("room").classList.toggle("active",meeting);$("room").querySelector("span").textContent=meeting?"Sample meeting":"Huddle room";$("room").setAttribute("aria-label",meeting?"View the sample meeting":"Watch a scripted sample meeting");
-  $("sceneStatus").textContent=meeting?"Illustration · "+speaker.name+" speaking":finished?"Sample meeting complete":"Explore the personas";
+  $("sceneStatus").textContent=meeting?speaker.name+" speaking":finished?"Sample meeting complete":r.name+" · "+r.title;
   $("motion").textContent=motion?"Motion on":"Motion off";$("motion").setAttribute("aria-pressed",String(motion));
   $("advance").disabled=!meeting||speakerIndex>=7;$("return").disabled=!meeting;
   $("meetingDetail").hidden=!meeting&&!finished;$("meetingHint").hidden=meeting||finished;
   $("speakerCount").textContent=meeting?(speakerIndex+1)+" / 8":finished?"Complete":"Ready to watch";
   const count=meeting?speakerIndex+1:finished?8:0;$("meter").style.width=(count/8*100)+"%";document.querySelector(".meter").setAttribute("aria-valuenow",count);
-  if(meeting||finished){$("speakerName").textContent=speaker.name;fillPortrait(speaker,sc);$("speakerQuote").textContent=sample[speakerIndex][0];$("speakerNote").textContent=finished?"The example meeting has concluded. This tour contains no live agents, study results, or real approvals.":sample[speakerIndex][1]}
+  if(meeting||finished){$("speakerName").textContent=speaker.name;fillPortrait(speaker,sc);$("speakerQuote").textContent=sample[speakerIndex][0];$("speakerNote").textContent=finished?"Sample meeting complete.":"";$("speakerNote").hidden=!finished}
   $("boardSpeaker").textContent=speaker.name+" · "+speaker.title; $("boardHeading").textContent=sample[speakerIndex][2];$("boardMain").textContent=sample[speakerIndex][3];$("boardNote").textContent=sample[speakerIndex][4];$("boardStep").textContent=(speakerIndex+1)+"/8";
   const bubble=$("bubble");bubble.hidden=!meeting||focused;if(meeting){const seat=seats[roles.indexOf(speaker)];bubble.textContent=sample[speakerIndex][0];bubble.style.left=Math.max(23,Math.min(77,seat.x/W*100))+"%";bubble.style.top=176/H*100+"%"}
 }
