@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Helmet from "react-helmet";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Navigation from "./nav/nav";
 import Footer from "./pages/Footer";
 import Blog from "./pages/Blogs/Blog";
@@ -11,9 +12,26 @@ const Publications = lazy(() => import("./pages/Publications"));
 const VirtualLab = lazy(() => import("./pages/VirtualLab"));
 const About = lazy(() => import("./pages/About"));
 
+const portfolioTheme = createTheme({
+  palette: {
+    primary: { main: "#925879", dark: "#74405e", light: "#d28fb2", contrastText: "#ffffff" },
+    background: { default: "#fff8fb", paper: "#ffffff" },
+    text: { primary: "#452f40", secondary: "#705665" },
+    divider: "#eddde6",
+  },
+  components: {
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: { borderColor: "#ddc6d4" },
+      },
+    },
+  },
+});
+
 function App() {
   return (
-    <div className="App font-poppins">
+    <ThemeProvider theme={portfolioTheme}>
+    <div className="App font-poppins bg-blush-50 text-ink-900">
       <Helmet>
         <title>Rakshya Sharma | Bioinformatician</title>
         <meta
@@ -71,6 +89,7 @@ function App() {
         </Suspense>
       </BrowserRouter>
     </div>
+    </ThemeProvider>
   );
 }
 

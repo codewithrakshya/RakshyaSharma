@@ -133,35 +133,35 @@ function ProjectGrid({ items }) {
           initial="initial"
           animate="enter"
           whileHover={{ y: -6 }}
-          className="flex flex-col p-7 border border-gray-200 shadow-sm rounded-2xl bg-white"
+          className="flex flex-col p-7 border border-ink-200 shadow-sm rounded-2xl bg-white"
         >
-          <div className="flex items-center justify-center w-14 h-14 text-2xl text-white bg-indigo-800 rounded-xl">
+          <div className="flex items-center justify-center w-14 h-14 text-2xl text-white bg-blush-800 rounded-xl">
             <FontAwesomeIcon icon={project.icon} />
           </div>
           <h2 className="mt-6 text-2xl font-bold">{project.name}</h2>
           {project.context && (
-            <p className="mt-1 text-sm font-semibold text-indigo-700">
+            <p className="mt-1 text-sm font-semibold text-blush-700">
               {project.context}
             </p>
           )}
-          <p className="flex-grow mt-3 leading-relaxed text-gray-600">
+          <p className="flex-grow mt-3 leading-relaxed text-ink-600">
             {project.description}
           </p>
           <div className="flex flex-wrap gap-2 mt-5">
             {project.tech.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 text-sm font-medium text-indigo-900 bg-indigo-50 rounded-full"
+                className="px-3 py-1 text-sm font-medium text-blush-900 bg-blush-50 rounded-full"
               >
                 {tech}
               </span>
             ))}
           </div>
           {project.highlights && (
-            <ul className="mt-5 space-y-2 text-sm text-gray-600">
+            <ul className="mt-5 space-y-2 text-sm text-ink-600">
               {project.highlights.map((highlight) => (
                 <li key={highlight} className="flex gap-2">
-                  <span className="font-bold text-indigo-700">✓</span>
+                  <span className="font-bold text-blush-700">✓</span>
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -173,7 +173,7 @@ function ProjectGrid({ items }) {
                 href={project.demoLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center font-semibold text-indigo-700 hover:text-indigo-900"
+                className="inline-flex items-center font-semibold text-blush-700 hover:text-blush-900"
               >
                 <FontAwesomeIcon
                   icon={faArrowUpRightFromSquare}
@@ -186,7 +186,7 @@ function ProjectGrid({ items }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center font-semibold text-indigo-700 hover:text-indigo-900"
+              className="inline-flex items-center font-semibold text-blush-700 hover:text-blush-900"
             >
               <FontAwesomeIcon icon={faGithub} className="mr-2" />
               View Source
@@ -203,13 +203,13 @@ function ProjectCategories() {
     <section className="w-full px-6 py-16">
       <div className="max-w-6xl mx-auto">
         <div className="mb-12 text-center">
-          <p className="font-semibold tracking-widest text-indigo-700 uppercase">
+          <p className="font-semibold tracking-widest text-blush-700 uppercase">
             Scientific software
           </p>
           <h1 className="mt-2 text-4xl font-bold md:text-5xl">
             Open-Source Tools
           </h1>
-          <p className="max-w-2xl mx-auto mt-4 text-lg text-gray-600">
+          <p className="max-w-2xl mx-auto mt-4 text-lg text-ink-600">
             Reusable pipelines and infrastructure for genetic analysis,
             clinical data engineering, and high-performance research computing.
           </p>
@@ -218,13 +218,13 @@ function ProjectCategories() {
         <ProjectGrid items={openSourceTools} />
 
         <div className="mt-20 mb-10 text-center">
-          <p className="font-semibold tracking-widest text-indigo-700 uppercase">
+          <p className="font-semibold tracking-widest text-blush-700 uppercase">
             Selected work
           </p>
           <h2 className="mt-2 text-3xl font-bold md:text-4xl">
             Research & Open-Source Projects
           </h2>
-          <p className="max-w-2xl mx-auto mt-4 text-lg text-gray-600">
+          <p className="max-w-2xl mx-auto mt-4 text-lg text-ink-600">
             Reproducible computational work across genomics, biomedical data,
             and scientific software.
           </p>

@@ -28,6 +28,8 @@ html {
 body {
   min-height: 100%;
   margin: 0;
+  background: #fff8fb;
+  color: #452f40;
   overflow: visible;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantaloupe", "Fira Sans", "Droid Sans", "Helvetica Neue",
@@ -40,3 +42,6 @@ body {
 .App {
   min-height: 100vh;
 }
+
+/* Match native selection and keyboard interaction to the lab palette. */
+::selection { background: #f4d5e6; color: #47283d; }

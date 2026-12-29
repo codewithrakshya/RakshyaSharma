@@ -41,12 +41,12 @@ const DotGrid = () => {
     for (let j = 0; j < GRID_HEIGHT; j++) {
       dots.push(
         <div
-          className="p-2 transition-colors rounded-full group cursor-crosshair hover:bg-slate-700"
+          className="p-2 transition-colors rounded-full group cursor-crosshair hover:bg-ink-700"
           data-index={index}
           key={`${i}-${j}`}
         >
           <div
-            className="w-2 h-2 rounded-full opacity-50 dot-point bg-gradient-to-b from-slate-500 to-slate-100 group-hover:from-indigo-600 group-hover:to-white"
+            className="w-2 h-2 rounded-full opacity-50 dot-point bg-gradient-to-b from-ink-500 to-ink-100 group-hover:from-blush-600 group-hover:to-white"
             data-index={index}
           />
         </div>

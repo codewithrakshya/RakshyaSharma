@@ -75,16 +75,16 @@ const publications = [
 
 const Publications = () => {
   return (
-    <main className="min-h-screen px-6 pt-28 pb-20 bg-gray-50">
+    <main className="min-h-screen px-6 pt-28 pb-20 bg-blush-50">
       <div className="max-w-5xl mx-auto">
         <div className="max-w-3xl">
-          <p className="font-semibold tracking-widest text-indigo-700 uppercase">
+          <p className="font-semibold tracking-widest text-blush-700 uppercase">
             Scholarly work
           </p>
           <h1 className="mt-2 text-4xl font-bold md:text-5xl">
             Publications & Preprints
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-gray-600">
+          <p className="mt-4 text-lg leading-relaxed text-ink-600">
             Peer-reviewed and preprint research spanning statistical genetics,
             neurodegenerative disease, genomic diagnostics, and precision
             health.
@@ -93,7 +93,7 @@ const Publications = () => {
             href="https://orcid.org/0000-0002-7026-6598"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center mt-5 font-bold text-indigo-700 hover:text-indigo-900"
+            className="inline-flex items-center mt-5 font-bold text-blush-700 hover:text-blush-900"
           >
             View ORCID record
             <FontAwesomeIcon
@@ -107,23 +107,23 @@ const Publications = () => {
           {publications.map((publication) => (
             <article
               key={publication.title}
-              className="p-6 bg-white border border-gray-200 shadow-sm md:p-8 rounded-2xl"
+              className="p-6 bg-white border border-ink-200 shadow-sm md:p-8 rounded-2xl"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-3 py-1 text-sm font-bold text-white bg-indigo-800 rounded-full">
+                <span className="px-3 py-1 text-sm font-bold text-white bg-blush-800 rounded-full">
                   {publication.year}
                 </span>
-                <span className="text-sm font-semibold text-gray-500">
+                <span className="text-sm font-semibold text-ink-500">
                   {publication.type}
                 </span>
               </div>
-              <h2 className="mt-4 text-2xl font-bold leading-snug text-gray-900">
+              <h2 className="mt-4 text-2xl font-bold leading-snug text-ink-900">
                 {publication.title}
               </h2>
-              <p className="mt-3 leading-relaxed text-gray-600">
+              <p className="mt-3 leading-relaxed text-ink-600">
                 {publication.authors}
               </p>
-              <p className="mt-2 font-semibold text-gray-800">
+              <p className="mt-2 font-semibold text-ink-800">
                 {publication.journal}
               </p>
               {publication.url ? (
@@ -131,13 +131,13 @@ const Publications = () => {
                   href={publication.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center mt-5 font-bold text-indigo-700 hover:text-indigo-900"
+                  className="inline-flex items-center mt-5 font-bold text-blush-700 hover:text-blush-900"
                 >
                   <FontAwesomeIcon icon={faBookOpen} className="mr-2" />
                   DOI: {publication.doi}
                 </a>
               ) : (
-                <p className="mt-5 text-sm italic text-gray-500">
+                <p className="mt-5 text-sm italic text-ink-500">
                   Citation listed in the CV; a public article link was not
                   provided.
                 </p>

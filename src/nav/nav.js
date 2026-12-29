@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGithub,
@@ -31,12 +31,12 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`absolute top-0 left-0 z-30 w-full transition-opacity duration-300  border-b-2 border-gray-200 border-dashed bg-gray-50 `}
+      className={`absolute top-0 left-0 z-30 w-full transition-opacity duration-300  border-b border-blush-200 bg-blush-50 `}
     >
       <div className="relative flex items-center justify-center p-4">
         <Link
           to="/"
-          className="absolute left-3 rounded-full md:left-5 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className="absolute left-3 rounded-full md:left-5 focus:outline-none focus-visible:ring-4 focus-visible:ring-blush-300"
           aria-label="Rakshya Sharma home"
         >
           <img
@@ -49,12 +49,13 @@ const Navigation = () => {
           <ul className="flex min-w-0 flex-row items-center gap-3 ml-12 overflow-x-auto whitespace-nowrap md:ml-16 md:gap-5 lg:gap-8">
             {navigationLinks.map((link) => (
               <li key={link.to}>
-                <Link
+                <NavLink
+                  end={link.to === "/"}
                   to={link.to}
-                  className="text-xs font-bold cursor-pointer sm:text-sm md:text-base lg:text-lg hover:text-sky-700"
+                  className={({ isActive }) => `text-xs font-bold cursor-pointer sm:text-sm md:text-base lg:text-lg hover:text-blush-700 transition-colors ${isActive ? "text-blush-800 underline decoration-blush-400 underline-offset-[7px]" : "text-ink-800"}`}
                 >
                   {link.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -62,7 +63,7 @@ const Navigation = () => {
 
         <div className="justify-end flex-1 hidden gap-4 pl-4 lg:flex">
           <a href="mailto:rakshyasharma09@gmail.com" aria-label="Email Rakshya">
-            <FontAwesomeIcon icon={faEnvelope} className="text-xl hover:text-blue-600" />
+            <FontAwesomeIcon icon={faEnvelope} className="text-xl hover:text-blush-600" />
           </a>
           <a
             href="https://github.com/codewithrakshya"
@@ -72,7 +73,7 @@ const Navigation = () => {
           >
             <FontAwesomeIcon
               icon={faGithub}
-              className="text-xl hover:text-gray-700"
+              className="text-xl hover:text-ink-700"
             />
           </a>
           <a
@@ -83,7 +84,7 @@ const Navigation = () => {
           >
             <FontAwesomeIcon
               icon={faLinkedinIn}
-              className="text-xl hover:text-blue-700"
+              className="text-xl hover:text-blush-700"
             />
           </a>
           <a
@@ -94,7 +95,7 @@ const Navigation = () => {
           >
             <FontAwesomeIcon
               icon={faOrcid}
-              className="text-xl hover:text-[#A6CE39]"
+              className="text-xl hover:text-blush-700"
             />
           </a>
         </div>

@@ -38,7 +38,7 @@ export default function VirtualLab() {
   }, []);
 
   return (
-    <main className="min-h-screen pt-24 pb-8 bg-pink-50">
+    <main className="min-h-screen pt-24 pb-8 bg-blush-50">
       <Helmet>
         <title>Virtual Lab | Rakshya U. Sharma</title>
         <meta name="description" content="A public, illustrated tour of Rakshya Sharma's AI-assisted computational genomics workflow and human-led scientific review." />
@@ -47,12 +47,12 @@ export default function VirtualLab() {
         <meta property="og:url" content="https://rakshyausharma.com/virtual-lab" />
       </Helmet>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 flex-wrap">
-        <span className="text-sm font-medium text-rose-800">Research portfolio / Virtual Lab</span>
+        <span className="text-sm font-medium text-blush-800">Research portfolio / Virtual Lab</span>
         <a
           href={OWNER_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-rose-900 bg-white border border-rose-200 rounded-lg hover:bg-rose-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-blush-900 bg-white border border-blush-200 rounded-lg hover:bg-blush-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-500"
           aria-label="Owner Login — opens the separate authenticated private Lab HQ"
         >
           <span aria-hidden="true">🔒</span> Owner Login
@@ -66,7 +66,7 @@ export default function VirtualLab() {
         style={{ height: height + "px" }}
         referrerPolicy="no-referrer"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 text-sm text-gray-600">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 text-sm text-ink-600">
         The public tour is independent of my private Lab HQ. It contains no private files, real task records, or access to AI agents.
       </div>
     </main>
