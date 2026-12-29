@@ -16,6 +16,7 @@ const Navigation = () => {
     { label: "Writing", to: "/writing" },
     { label: "Portfolio", to: "/portfolio" },
     { label: "Publications", to: "/publications" },
+    { label: "Virtual Lab", to: "/virtual-lab" },
   ];
 
   useEffect(() => {
@@ -44,13 +45,13 @@ const Navigation = () => {
             className="w-10 h-10 rounded-full shadow-sm md:w-12 md:h-12"
           />
         </Link>
-        <div className="flex justify-center">
-          <ul className="flex flex-row gap-3 ml-14 md:ml-24 md:gap-10">
+        <div className="flex min-w-0 flex-1 justify-start md:justify-center lg:flex-initial">
+          <ul className="flex min-w-0 flex-row items-center gap-3 ml-12 overflow-x-auto whitespace-nowrap md:ml-16 md:gap-5 lg:gap-8">
             {navigationLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-base font-bold cursor-pointer md:pl-6 md:text-xl hover:text-sky-700"
+                  className="text-xs font-bold cursor-pointer sm:text-sm md:text-base lg:text-lg hover:text-sky-700"
                 >
                   {link.label}
                 </Link>
@@ -59,7 +60,7 @@ const Navigation = () => {
           </ul>
         </div>
 
-        <div className="justify-end flex-1 hidden gap-4 pr-4 md:flex">
+        <div className="justify-end flex-1 hidden gap-4 pl-4 lg:flex">
           <a href="mailto:rakshyasharma09@gmail.com" aria-label="Email Rakshya">
             <FontAwesomeIcon icon={faEnvelope} className="text-xl hover:text-blue-600" />
           </a>
