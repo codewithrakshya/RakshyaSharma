@@ -33,10 +33,9 @@ function drawTea(){
  box(-20,0,560,347,0,'#ffe5dc');box(-20,132,560,220,0,'#eec6a7');
  for(let j=0;j<7;j++)box(-20,145+j*32,560,1,0,'#e4b99c');
  box(75,9,370,104,15,cream);box(82,16,356,90,10,'#bee1ec');
- dot(394,45,17,'#ffdd90');
- for(let j=0;j<13;j++)dot(95+j*27,91,17+j%3*4,j%2?'#98c8ac':'#b6d8a7');
+ outside(c,82,16,356,90);
  for(let x of [152,260,368])box(x,12,6,89,0,cream);
- box(79,56,360,5,0,cream);
+ box(79,56,360,5,0,cream);drapes(c,80,14,360,94);
  for(const x of [16,504]){
  box(x-1,0,2,44,1,ink);dot(x,50,10,'#fff3bd');box(x-20,34,40,17,8,'#d67b8b');
  box(x-30,116,60,61,7,'#88b7a7');box(x-32,112,64,8,3,cream);dot(x,133,3,cream)
@@ -57,6 +56,7 @@ function drawTea(){
  for(let j=0;j<2;j++)dot(x+Math.sin(now/450+j)*3,199-(reduce?j*5:(now/120+j*7)%14),2,'#fff9edcc')
  }
  dot(260,211,19,cream);for(const x of [250,261,271]){dot(x,210+x%4,7,'#d59562');dot(x-2,210+x%4,1.5,ink)}
+ roomLight(c,'tea');
  const [speaker,words]=speaking;
  const title=speaker<0?'':cast[speaker].alias+'  ·  ';
  const line=words.replace(/[*#]/g,'').trim().replace(/\s+/g,' ');
@@ -110,14 +110,50 @@ function lampLabel(){
 }
 lampSwitch.onclick=()=>{lampLevel=(lampLevel+2)%3;lampLabel()};
 lampLabel();
+let trip=null;
+function takeBook(item,row,right){
+ const seat=spot;
+ copies[seat]=item;moods[seat]='Read';
+ trip=reduce?null:{seat,row,right,start:performance.now(),item};
+ restPanel()
+}
+function walkReader(c){
+ if(!trip)return;
+ const {seat,row,right,start,item}=trip;
+ const home=201+seat*118,side=right?459:61;
+ const duration=850+Math.abs(home-side)*3;
+ const t=performance.now()-start;
+ if(t>=duration*2+850||reduce){trip=null;return}
+ const u=Math.min(1,t/duration,(duration*2+850-t)/duration);
+ const progress=Math.max(0,Math.min(1,(u-.23)/.77));
+ const x=home+(side-home)*progress,y=192+49*Math.min(1,u/.23)+10*Math.sin(Math.PI*progress);
+ const reach=Math.min(1,Math.max(0,(t-duration-130)/540));
+ const lifting=t>duration&&t<duration+850;
+ const i=rest[seat];
+ if(lifting){
+ c.save();c.strokeStyle='#fff1a8';c.lineWidth=3;c.beginPath();c.roundRect((right?383:0)+7,40+41*row,123,39,6);c.stroke();c.restore()
+ }
+ paintPerson(c,x,y,78,cast[i],false,!lifting);
+ if(reach>0){
+ const k=reach*reach*(3-2*reach);
+ const slide=Math.max(0,(k-.74)/.26),drop=Math.min(1,k/.74);
+ const bx=(right?501:19)*(1-slide)+x*slide,by=(56+41*row)*(1-drop)+(y-24)*drop;
+ c.save();c.translate(bx,by);c.scale(.7+.3*slide,.7+.3*slide);c.rotate((1-k)*.3);
+ c.fillStyle=right?'#478c82':'#924968';c.beginPath();c.roundRect(-18,-12,36,24,3);c.fill();
+ c.fillStyle='#fff2d2';c.fillRect(-16,-11,2,22);c.textAlign='center';c.font='bold 8px Georgia';c.fillText(item[1].slice(0,6),1,3,29);
+ c.restore()
+ }
+}
+
 function fillShelf(){
+ trip=null;
  page=(page+1)%3;
  reading=shelves.flatMap(s=>s.slice(page*2,page*2+2));
  const panel=$('titles'),links=$('shelfLinks');panel.replaceChildren();links.replaceChildren();
  favorites.forEach(([name,label,author],i)=>{
  const hit=el('button');hit.title=name+' · '+author;hit.setAttribute('aria-label','Read '+hit.title);
  hit.style.top=(39+i*41)/347*100+'%';
- hit.onclick=()=>{copies[spot]=favorites[i];moods[spot]='Read';restPanel()};
+ hit.onclick=()=>{takeBook(favorites[i],i,false)};
  links.append(hit)
  });
  links.append(lampSwitch);
@@ -126,8 +162,8 @@ function fillShelf(){
  if(i%2===0)panel.append(el('h3','',i?'Nepal · History & geography':'Research · Cognitive aging'));
  const row=el('div','reading'),link=el('a','',name+' ↗');
  link.href=url;link.rel='noreferrer';link.target='_blank';
- link.onclick=()=>{copies[spot]=item;moods[spot]='Read';teaPick=item;restPanel()};
- const hit=link.cloneNode(false);hit.setAttribute('aria-label','Open '+name);hit.title=name;hit.style.top=(39+i*41)/347*100+'%';hit.onclick=link.onclick;links.append(hit);
+ link.onclick=()=>{teaPick=item;takeBook(item,i,true)};
+ const hit=el('button');hit.style.left='72%';hit.setAttribute('aria-label','Pick up '+name);hit.title='Pick up '+name;hit.style.top=(39+i*41)/347*100+'%';hit.onclick=link.onclick;links.append(hit);
  const talk=el('button','','Discuss over tea');talk.onclick=()=>teaTopic(item);
  row.append(link,el('small','',source),talk);panel.append(row)
  })
@@ -160,11 +196,11 @@ function restPanel(){
  for(const [i,b] of [...$('guests').children].entries())b.setAttribute('aria-pressed',i===rest[spot]);
  for(const b of $('moods').children)b.setAttribute('aria-pressed',b.textContent===moods[spot]);
 }
-function cycleGuest(i){spot=i;const opts=['Read','Unwind','Nap'];moods[i]=opts[(opts.indexOf(moods[i])+1)%3];restPanel()}
+function cycleGuest(i){trip=null;spot=i;const opts=['Read','Unwind','Nap'];moods[i]=opts[(opts.indexOf(moods[i])+1)%3];restPanel()}
 cast.forEach((r,i)=>{
- const b=el('button','',r.alias);b.onclick=()=>{if(rest.includes(i))spot=rest.indexOf(i);else rest[spot]=i;restPanel()};$('guests').append(b)
+ const b=el('button','',r.alias);b.onclick=()=>{trip=null;if(rest.includes(i))spot=rest.indexOf(i);else rest[spot]=i;restPanel()};$('guests').append(b)
 });
-for(const b of $('moods').children)b.onclick=()=>{moods[spot]=b.textContent;restPanel()};
+for(const b of $('moods').children)b.onclick=()=>{trip=null;moods[spot]=b.textContent;restPanel()};
 function wander(x=36+Math.random()*445,y=246+Math.random()*80){
  napping=false;napButton.textContent='Nap';napButton.title='Send Sparkle to the nap rug';play=-1;pet.u=Math.min(494,Math.max(25,x));pet.v=Math.min(329,Math.max(245,y));pet.next=now+5400;
  if(reduce){pet.x=pet.u;pet.y=pet.v}
@@ -179,12 +215,10 @@ function drawLounge(dt){
  for(let j=0;j<7;j++)box(-20,188+j*25,560,1,0,'#ca906e');
  for(let j=0;j<3;j++)oval(260,269,236-j*9,75-j*6,['#bc7184',cream,'#f6bdba'][j]);
  c.save();c.translate(23,0);c.scale(.76,1);box(157,10,313,119,12,cream);
- const sky=c.createLinearGradient(0,16,0,119);sky.addColorStop(0,'#a197c5');sky.addColorStop(1,'#ffbf98');
- box(165,17,297,103,7,sky);oval(363,54,21,21,'#ffe6a7');
- for(let j=0;j<13;j++)oval(179+j*22,105,18,16+(j*7)%25,j%2?sage:'#749b89');
+ outside(c,165,17,297,103);
  for(let x of [240,314,388])box(x,14,5,108,1,cream);
  box(160,71,306,5,0,cream);
- for(let x of [151,447]){box(x,5,30,133,12,'#cd8190');box(x+6,5,8,130,4,'#e99ca3');box(x-2,84,34,9,4,'#edb670')}
+ drapes(c,151,5,326,125);
  c.restore();
  for(const right of [false,true]){
  c.save();if(right)c.translate(383,0);
@@ -214,6 +248,10 @@ function drawLounge(dt){
  for(let x of [144,441])box(x,159,37,64,13,'#d67d91');c.restore();
  for(let j=0;j<2;j++){
 
+ if(trip?.seat===j){
+   if(!reduce&&performance.now()-trip.start<2550+Math.abs(201+j*118-(trip.right?459:61))*6)continue;
+   trip=null
+ }
  const x=201+j*118,i=rest[j],nap=moods[j]==='Nap';
  c.save();c.translate(x,192);sleeping=nap;
  if(nap){oval(33,-22,32,22,cream);c.translate(-35,0);c.rotate(1.22)}
@@ -265,6 +303,7 @@ function drawLounge(dt){
  if(!napping&&!reduce&&now>pet.next&&Math.hypot(pet.u-pet.x,pet.v-pet.y)<2)wander();
  const dx=pet.u-pet.x,dy=pet.v-pet.y,d=Math.hypot(dx,dy),f=Math.min(1,dt*94/(d||1));
  pet.x+=dx*f;pet.y+=dy*f;
+ walkReader(c);roomLight(c,'lounge');
  if(napping&&d<2){
  c.translate(144,283);c.scale(1,1+.03*Math.sin(t*2));
  oval(-5,-4,26,16,'#e8a764');oval(-8,2,23,10,'#fff2dc');
@@ -278,8 +317,10 @@ function drawLounge(dt){
 }
 
 $('floor').onclick=e=>{
+ if(!relax){const r=e.target.getBoundingClientRect();if(e.clientY-r.top<r.height*.25)drawCurtains();return}
  if(relax){
  const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)*560/b.width-20,y=(e.clientY-b.top)*347/b.height;
+ if(y<112&&x>139&&x<382){drawCurtains();return}
  const toy=toys.findIndex(([,u,v])=>Math.abs(x-u)<23&&y>v-42&&y<v+9);
  if(((x-144)/65)**2+((y-282)/32)**2<=1)napTime();
  else if(toy>=0)fetchToy(toy);
