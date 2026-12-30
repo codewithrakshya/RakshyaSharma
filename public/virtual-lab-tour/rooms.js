@@ -96,6 +96,50 @@ const shelves=[
  ]
 ];
 let page=-1,reading=[],teaPick=null;
+function heritage(id,title,label,source,a,b,c){
+ return [title,label,source,'https://whc.unesco.org/en/list/'+id+'/',a,b,c]
+}
+const regions={
+ Nepal:shelves[1],
+ 'Central America':[
+ heritage(675,'The village buried in ash','Joya de Cerén','El Salvador · Around 600 CE','An eruption buried a farming village at Joya de Cerén.','Volcanic ash preserved traces of ordinary households.','What could a kitchen tell us that a palace never would?'),
+ heritage(64,'Tikal beneath the forest','Tikal','Guatemala · Maya cities','Tikal’s temples rise through the forest canopy.','I’d want to look beyond the temples for traces of homes.','What would show where the city ended and farmland began?'),
+ heritage(129,'Life in the plazas of Copán','Copán','Honduras · Maya archaeology','Imagine standing in a plaza at ancient Copán.','I’d look at who could see the monuments from each entrance.','How might a ruler use a public square to tell a story?'),
+ heritage(65,'The earthquake of 1773','Antigua','Guatemala · Colonial history','An earthquake devastated Antigua in 1773.','I wonder who chose to stay and rebuild.','What clues might survive in a repaired wall?')],
+ Europe:[
+ heritage(394,'How Venice grew in a lagoon','Venice','Italy · Medieval maritime power','Imagine a city spread across more than a hundred islands.','In Venice, the lagoon shaped both trade and daily life.','Whose work kept a maritime city running?'),
+ heritage(659,'The passage tombs of the Boyne','Boyne Valley','Ireland · Neolithic landscapes','Why build monumental tombs beside a bend in the Boyne?','I’d look at which hills and tombs you could see from each one.','Could a landscape help a community remember its ancestors?'),
+ heritage(404,'Rebuilding the Acropolis','Athens','Greece · Fifth century BCE','Athens transformed its rocky citadel in the fifth century BCE.','Imagine watching the skyline change over a lifetime.','Who was the city hoping to impress?'),
+ heritage(80,'An abbey above the tides','Mont-Saint-Michel','France · Medieval pilgrimage','Mont-Saint-Michel rises above a bay with powerful tides.','Imagine arriving as a medieval pilgrim at low tide.','What might the rising water have meant to the people inside?')],
+ Peru:[
+ heritage(1269,'Caral between desert and river','Caral','Supe Valley · Around 5,000 years ago','Caral stood on a dry terrace overlooking a green valley.','That contrast makes me curious about water and food.','What would it take to sustain a city in that landscape?'),
+ heritage(366,'The fall of the Chimú capital','Chan Chan','Pacific coast · Fifteenth century','Chan Chan was the Chimú capital before the Inca conquest.','I wonder how daily life changed for the people who stayed.','Where might that change appear in the archaeological record?'),
+ heritage(700,'Images drawn on the desert','Nasca & Palpa','Southern Peru · Ancient geoglyphs','Imagine making an enormous image on a desert plain.','I’d look for the marks left by the people who made it.','How would you test a theory about what those images meant?'),
+ heritage(274,'Building on a mountain ridge','Machu Picchu','Andes · Inca architecture','Look at how Machu Picchu fits into a steep mountain ridge.','I’d follow the terraces and look for where rainwater went.','What can the stonework tell us about Inca engineering?')]
+};
+let region='Nepal',pinned=null,historyPage=-1;
+function choices(id,options,value){
+ const menu=$(id);menu.replaceChildren(...options.map(v=>new Option(v,v)));menu.value=value
+}
+function updateChoices(){
+ choices('region',Object.keys(regions),region);
+ choices('story',['Rotate topics',...regions[region].map(r=>r[0])],pinned?.[0]||'Rotate topics');
+}
+function showTeaChoice(pick){
+ const area=Object.keys(regions).find(k=>regions[k].includes(pick))||'Research';
+ choices('teaRegion',[...Object.keys(regions),'Research'],area);
+ choices('teaStory',(regions[area]||shelves[0]).map(r=>r[0]),pick[0])
+}
+$('region').onchange=e=>{
+ region=e.target.value;pinned=teaPick=null;historyPage=-1;fillShelf(false)
+};
+$('story').onchange=e=>{
+ pinned=regions[region].find(r=>r[0]===e.target.value)||null;
+ teaPick=pinned;fillShelf(false)
+};
+$('teaRegion').onchange=()=>teaTopic((regions[$('teaRegion').value]||shelves[0])[0]);
+$('teaStory').onchange=()=>teaTopic((regions[$('teaRegion').value]||shelves[0])[$('teaStory').selectedIndex]);
+
 function teaTopic(item){
  teaPick=item;openRoom("tea")
 }
@@ -145,10 +189,15 @@ function walkReader(c){
  }
 }
 
-function fillShelf(){
+function fillShelf(rotate=true){
  trip=null;
- page=(page+1)%3;
- reading=shelves.flatMap(s=>s.slice(page*2,page*2+2));
+ if(rotate||page<0)page=(page+1)%3;
+ const pool=regions[region];
+ if(rotate||historyPage<0)historyPage=(historyPage+1)%(pool.length/2);
+ const start=pinned?pool.indexOf(pinned):historyPage*2;
+ let second=(start+1+(pinned?historyPage:0))%pool.length;
+ reading=[...shelves[0].slice(page*2,page*2+2),pool[start],pool[second]];
+ updateChoices();
  const panel=$('titles'),links=$('shelfLinks');panel.replaceChildren();links.replaceChildren();
  favorites.forEach(([name,label,author],i)=>{
  const hit=el('button');hit.title=name+' · '+author;hit.setAttribute('aria-label','Read '+hit.title);
@@ -159,7 +208,7 @@ function fillShelf(){
  links.append(lampSwitch);
  reading.forEach((item,i)=>{
  const [name,label,source,url]=item;
- if(i%2===0)panel.append(el('h3','',i?'Nepal · Landscapes & archaeology':'Research · Cognitive aging'));
+ if(i%2===0)panel.append(el('h3','',i?region+' · History & archaeology':'Research · Cognitive aging'));
  const row=el('div','reading'),link=el('a','',name+' ↗');
  link.href=url;link.rel='noreferrer';link.target='_blank';
  link.onclick=()=>{teaPick=item;takeBook(item,i,true)};
@@ -345,15 +394,12 @@ function openRoom(id){
  for(const key of ['goOffice','lounge','tea'])$(key).setAttribute('aria-pressed',key===id);
  if(relax){fillShelf();restPanel()}
  if(id==='tea'){
- const pick=teaPick||shelves[1][Math.max(page,0)*2];
+ const pick=teaPick||reading[2]||regions[region][0];showTeaChoice(pick);
  lines=[[1,pick[4]],[4,pick[5]],[6,pick[6]],...banter];
  turn=0;paused=!motion;$('pauseTea').textContent=paused?'Resume':'Pause';setLine()
  }
 }
 for(const key of ['goOffice','lounge','tea'])$(key).onclick=()=>openRoom(key);
-for(const item of [...shelves[1],...shelves[0]]){
- const b=el('button','',item[0]);b.onclick=()=>teaTopic(item);$('topics').append(b)
-}
 const dog=el('button');dog.id='sparkleSpot';dog.setAttribute('aria-label','Play with Sparkle');$('scene').append(dog);
 dog.onclick=$('playDog').onclick=()=>{yip();if(relax)wander();else{openRoom('goOffice');startDog=performance.now()}};
 openRoom('goOffice');

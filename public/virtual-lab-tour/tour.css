@@ -62,3 +62,6 @@
 #sparkleSpot{position:absolute;left:6%;top:78%;height:18%;width:17%;background:transparent;border:0;cursor:pointer}
 .meeting #sparkleSpot{display:none}
 @media(max-width:850px){#visitRooms{grid-template-columns:1fr}#roomTools{max-height:none}}
+
+.historyPick{display:grid;gap:6px;margin:12px 0}
+.historyPick select{font:inherit;font-size:14px;width:100%;min-width:0;max-width:100%;padding:7px;border:1px solid #e8c6d0;color:#713349;border-radius:10px;background:#fff9f7}
