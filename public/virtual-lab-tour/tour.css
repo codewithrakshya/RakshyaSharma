@@ -20,3 +20,5 @@
 .profile-top h3{font-size:29px;line-height:1.05;margin-bottom:7px}.profile-top .eyebrow{margin-bottom:0;color:#81566f;font-size:11px}
 .persona-lens{margin-top:12px;padding:8px 11px}.persona-lens span{font-size:14px}.principles{display:block;padding:13px 17px}.principles p:not(.eyebrow){margin:0;font-size:13px}
 @media(max-width:550px){.intro{margin-bottom:12px}.desk .nameplate{font-size:11px}.profile-top h3{font-size:26px}}
+
+.scene #office{image-rendering:auto;width:100%;height:auto}.scene .room-hotspot{left:36%;top:29%;width:28%;height:23%}.scene.meeting .room-hotspot{visibility:hidden}
