@@ -61,7 +61,7 @@ export default function VirtualLab() {
       <iframe
         ref={frameRef}
         src={TOUR_PATH}
-        title="Read-only Computational Genomics Lab visitor tour"
+        title="Read-only Genome Nook visitor tour"
         className="block w-full border-0 max-w-7xl mx-auto"
         style={{ height: height + "px" }}
         referrerPolicy="no-referrer"

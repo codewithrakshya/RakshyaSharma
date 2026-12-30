@@ -31,3 +31,9 @@
 .scene .bubble[data-side=top]:after{left:48%;top:-5px;transform:rotate(225deg)}
 .scene .bubble[data-side=bottom]:after{left:48%;bottom:-5px}
 .scene.focused .meeting-name{display:none}
+
+.scene .desk{width:16%;height:15%;box-shadow:none;border-color:transparent}
+.scene .desk .nameplate{display:none}
+.scene .desk:hover,.scene .desk:focus-visible{border-color:#a34e72}
+.scene .room-hotspot{left:35%;top:2%;width:30%;height:24%;align-items:flex-start}
+.scene .room-hotspot span{transform:none;font-size:clamp(9px,1.65cqw,13px);padding:2px 7px}
