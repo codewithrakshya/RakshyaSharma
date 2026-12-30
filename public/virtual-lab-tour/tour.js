@@ -109,6 +109,19 @@ const roles=[
 ];
 const stageOrder=["dot","lit","stat","eng","review","write","mentor","human"];
 
+const shortLines=[
+ "Let’s define the question.",
+ "What do the studies say?",
+ "Let’s test the interaction.",
+ "Can we repeat the checks?",
+ "Could sample size matter?",
+ "Let’s stick to the evidence.",
+ "How would you explain it?",
+ "I’ll review the assumptions."
+];
+// Point from the clear space over the table toward each seat.
+const callouts=[[39,66,'left'],[37,71,'top'],[50,71,'top'],[63,71,'top'],
+ [61,66,'right'],[34,81,'left'],[66,81,'right'],[50,81,'bottom']];
 const sample=[
   [
     "Let's turn this into a question we can actually answer.",
@@ -282,9 +295,9 @@ function meetingView(c,t){
 }
 const huddleLabels={lit:[180,235],stat:[300,235],eng:[420,235],dot:[105,260],review:[495,260],write:[59,322],mentor:[541,322]};
 function positionMeetingName(){
-  const label=$("meetingName"),pos=huddleLabels[selected];
+  const label=$("meetingName"),pos=huddleLabels[stageOrder[speakerIndex]];
   label.hidden=!focused||!pos;
-  if(pos){label.textContent=byId(selected).name;label.style.left=pos[0]/W*100+"%";label.style.top=pos[1]/H*100+"%";}
+  if(pos){label.textContent=byId(stageOrder[speakerIndex]).name;label.style.left=pos[0]/W*100+"%";label.style.top=pos[1]/H*100+"%";}
 }
 function setFocus(value){
   if(value===focused)return;focused=value;
@@ -547,7 +560,17 @@ function render(){
   const count=meeting?speakerIndex+1:finished?8:0;$("meter").style.width=(count/8*100)+"%";document.querySelector(".meter").setAttribute("aria-valuenow",count);
   if(meeting||finished){$("speakerName").textContent=speaker.name;fillPortrait(speaker,sc);$("speakerQuote").textContent=sample[speakerIndex][0];$("speakerNote").textContent=finished?"Sample meeting complete.":"";$("speakerNote").hidden=!finished}
   $("boardSpeaker").textContent=speaker.name+" · "+speaker.title; $("boardHeading").textContent=sample[speakerIndex][2];$("boardMain").textContent=sample[speakerIndex][3];$("boardNote").textContent=sample[speakerIndex][4];$("boardStep").textContent=(speakerIndex+1)+"/8";
-  const bubble=$("bubble");bubble.hidden=!meeting||focused;if(meeting){const seat={x:300,y:215};bubble.textContent=sample[speakerIndex][0];bubble.style.left=Math.max(23,Math.min(77,seat.x/W*100))+"%";bubble.style.top=176/H*100+"%"}
+  const bubble=$("bubble");
+  bubble.hidden=!(meeting&&focused);
+  if(!bubble.hidden){
+    const [x,y,side]=callouts[speakerIndex];
+    bubble.style.left=x+"%";bubble.style.top=y+"%";
+    bubble.dataset.side=side;
+    if(bubble.textContent!==shortLines[speakerIndex]){
+      bubble.textContent=shortLines[speakerIndex];
+      if(motion)bubble.animate([{opacity:0},{opacity:1}],{duration:250});
+    }
+  }
 }
 function cancelTimer(){clearTimeout(timer);timer=null}
 function schedule(){cancelTimer();if(playing&&focused)timer=setTimeout(()=>{if(speakerIndex===7){finish()}else{speakerIndex++;render();schedule()}},6500)}

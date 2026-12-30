@@ -22,3 +22,12 @@
 @media(max-width:550px){.intro{margin-bottom:12px}.desk .nameplate{font-size:11px}.profile-top h3{font-size:26px}}
 
 .scene #office{image-rendering:auto;width:100%;height:auto}.scene .room-hotspot{left:36%;top:29%;width:28%;height:23%}.scene.meeting .room-hotspot{visibility:hidden}
+
+.scene{container-type:inline-size}
+.scene .bubble{transform:translate(-50%,-50%);width:31%;min-width:0;max-width:none;padding:1.1% 1.5%;font-size:clamp(9px,2cqw,16px);line-height:1.22;border:1px solid #d793af;border-radius:16px;background:#ffdfec;color:#71334e;box-shadow:0 3px 10px #92345822;text-wrap:balance}
+.scene .bubble:after{inset:auto;width:9px;height:9px;background:#ffdfec;border:solid #d793af;border-width:0 1px 1px 0}
+.scene .bubble[data-side=left]:after{left:-5px;top:40%;transform:rotate(135deg)}
+.scene .bubble[data-side=right]:after{right:-5px;top:40%;transform:rotate(-45deg)}
+.scene .bubble[data-side=top]:after{left:48%;top:-5px;transform:rotate(225deg)}
+.scene .bubble[data-side=bottom]:after{left:48%;bottom:-5px}
+.scene.focused .meeting-name{display:none}
