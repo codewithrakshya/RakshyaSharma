@@ -99,6 +99,17 @@ let page=-1,reading=[],teaPick=null;
 function teaTopic(item){
  teaPick=item;openRoom("tea")
 }
+let lampLevel=2;
+const lampSwitch=el('button');
+lampSwitch.id='lampSwitch';
+lampSwitch.style.cssText='left:25.45%;top:40%;width:8%;height:15%;cursor:pointer;padding:0;border-radius:35%';
+function lampLabel(){
+ const levels=['off','dim','bright'];
+ lampSwitch.title='Reading lamp · '+levels[lampLevel]+' · Click for '+levels[(lampLevel+2)%3];
+ lampSwitch.setAttribute('aria-label',lampSwitch.title)
+}
+lampSwitch.onclick=()=>{lampLevel=(lampLevel+2)%3;lampLabel()};
+lampLabel();
 function fillShelf(){
  page=(page+1)%3;
  reading=shelves.flatMap(s=>s.slice(page*2,page*2+2));
@@ -109,6 +120,7 @@ function fillShelf(){
  hit.onclick=()=>{copies[spot]=favorites[i];moods[spot]='Read';restPanel()};
  links.append(hit)
  });
+ links.append(lampSwitch);
  reading.forEach((item,i)=>{
  const [name,label,source,url]=item;
  if(i%2===0)panel.append(el('h3','',i?'Nepal · History & geography':'Research · Cognitive aging'));
@@ -218,14 +230,18 @@ function drawLounge(dt){
  oval(145,230,32,6,'#80514c30');
  for(const x of [127,158])box(x,194,5,36,2,wood);
  box(115,188,60,10,5,wood);oval(145,189,30,6,'#ffe0b5');
- const glow=c.createRadialGradient(150,154,4,150,154,63);
- glow.addColorStop(0,'#ffec96bc');glow.addColorStop(1,'#ffcc6600');
- oval(150,154,63,63,glow);
+ if(lampLevel){
+ const radius=lampLevel===2?69:35;
+ const glow=c.createRadialGradient(149,162,2,149,162,radius);
+ glow.addColorStop(0,lampLevel===2?'#fff49bdd':'#ffcf7a88');glow.addColorStop(1,'#ffcc6600');
+ oval(149,162,radius,radius,glow)
+ }
+ c.save();c.translate(145,187);c.scale(.76,.76);c.translate(-145,-187);
  oval(145,187,13,3,'#a26042');box(143,146,4,41,2,'#ae7248');
- oval(145,154,8,9,'#fff7bc');
- c.beginPath();c.moveTo(132,129);c.lineTo(158,129);c.lineTo(167,155);c.lineTo(123,155);c.closePath();c.fillStyle='#ffd17b';c.fill();
- oval(145,129,13,3,'#f8bb73');oval(145,155,22,3,'#fff5bc');
- box(157,156,1,11,1,wood);oval(157,168,2,2,wood);
+ oval(145,154,8,9,['#ba9589','#ffcc85','#fff7bc'][lampLevel]);
+ c.beginPath();c.moveTo(132,129);c.lineTo(158,129);c.lineTo(167,155);c.lineTo(123,155);c.closePath();c.fillStyle=['#a9787a','#e79962','#ffd17b'][lampLevel];c.fill();
+ oval(145,129,13,3,['#87565d','#d7835f','#f8bb73'][lampLevel]);oval(145,155,22,3,['#794853','#ffbd76','#fff5bc'][lampLevel]);
+ box(157,156,1,11,1,wood);oval(157,168,2,2,wood);c.restore();
  c.save();c.translate(144,282);
  oval(0,4,65,32,'#a359682e');
  for(let i=0;i<26;i++){const a=i*Math.PI/13;oval(55*Math.cos(a),24*Math.sin(a),10,8,'#fff4df')}
