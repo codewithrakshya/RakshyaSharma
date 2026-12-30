@@ -311,14 +311,13 @@ function setFocus(value){
 }
 let greetingAt=-5000;
 let frontDesks,sleeping=false;
-const curtains=$('curtains');
-let closed=false,fold=0,lastFold=0;
+let closed=false,fold=0,lastFold=0,manualLight=false;
 function drawCurtains(){
- closed=!closed;
- curtains.textContent=closed?'Open curtains':'Close curtains';
- curtains.setAttribute('aria-pressed',String(closed))
+ closed=!closed;manualLight=true
 }
-curtains.onclick=drawCurtains;
+function roomLit(){
+ return closed||(!manualLight&&(skyClock.night||skyClock.dusk||skyClock.dawn))
+}
 $('scene').addEventListener('click',event=>{
  if(meeting||event.target.closest('button'))return;
  const b=$('office').getBoundingClientRect(),x=(event.clientX-b.left)*560/b.width-20,y=(event.clientY-b.top)*347/b.height;
@@ -371,7 +370,7 @@ function drapes(c,x,y,w,h){
 }
 function roomLight(c,kind){
  const night=skyClock.night;
- if(!night&&!skyClock.dusk&&!skyClock.dawn&&fold<.5)return;
+ if(!roomLit())return;
  c.save();
  c.fillStyle=night?'#271c533d':'#9f526314';c.fillRect(-20,0,560,347);
  const lamps=kind==='tea'?[16,504]:kind==='lounge'?[148,372]:kind==='office'?[172,348]:[38,482];
@@ -483,8 +482,8 @@ function dogWalk(now){
  const age=now-startDog,p=Math.min(1,age/5400);
  const u=reduce||p>=1?0:Math.sin(Math.PI*p)**2;
  dogX=62+206*u;dogY=312-76*u+u*18*Math.sin(p*6.28)-u*5*Math.abs(Math.sin(age/80));
- ctx.save();ctx.translate(dogX,dogY);if(p>.5&&p<1)ctx.scale(-1,1);puppy(0,0);ctx.restore();
- if(age<1200){ctx.fillStyle='#fff0f5';ctx.beginPath();ctx.roundRect(dogX+5,dogY-66,47,16,7);ctx.fill();ctx.fillStyle='#8e3857';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('Woof!',dogX+28,dogY-55)}
+ ctx.save();ctx.translate(dogX,dogY);ctx.scale(.75,.75);if(!reduce&&p>.5&&p<1)ctx.scale(-1,1);puppy(0,0);ctx.restore();
+ if(age<1200){ctx.fillStyle='#fff0f5';ctx.beginPath();ctx.roundRect(dogX+5,dogY-54,47,16,7);ctx.fill();ctx.fillStyle='#8e3857';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('Woof!',dogX+28,dogY-43)}
 }
 function renderStudio(time,id,elapsed){
  const chosen=roles.findIndex(r=>r.id===id);
@@ -529,6 +528,7 @@ function render(){
   $("play").textContent=playing?"Ⅱ Pause playback":meeting?"▶ Resume playback":finished?"↻ Replay sample meeting":"▶ Watch sample meeting";
   $("room").classList.toggle("active",meeting);$("room").querySelector("span").textContent=meeting?"Sample meeting":"Huddle room";$("room").setAttribute("aria-label",meeting?"View the sample meeting":"Watch a scripted sample meeting");
   $("sceneStatus").textContent=meeting?speaker.name+" speaking":finished?"Sample meeting complete":r.name+" · "+r.title;
+  document.documentElement.classList.toggle("calm",!motion);
   $("motion").textContent=motion?"Motion on":"Motion off";$("motion").setAttribute("aria-pressed",String(motion));
   $("advance").disabled=!meeting||speakerIndex>=7;$("return").disabled=!meeting;
   $("meetingDetail").hidden=!meeting&&!finished;$("meetingHint").hidden=meeting||finished;
@@ -555,7 +555,7 @@ function finish(){cancelTimer();playing=false;meeting=false;setFocus(false);fini
 function stop(){cancelTimer();playing=false;meeting=false;setFocus(false);finished=false;meetingEnd=performance.now();speakerIndex=0;render()}
 $("play").addEventListener("click",()=>{if(playing){playing=false;cancelTimer();render()}else if(meeting){playing=true;render();schedule()}else start()});
 $("room").addEventListener("click",()=>{if(!meeting)start();else $("meetingDetail").scrollIntoView({block:"nearest",behavior:motion?"smooth":"auto"})});
-$("motion").addEventListener("click",()=>{motion=!motion;render()});
+$("motion").addEventListener("click",()=>{motion=!motion;if(!motion)startDog=-9000;render()});
 $("advance").addEventListener("click",()=>{if(meeting&&focused&&speakerIndex<7){speakerIndex++;render();schedule()}});
 $("return").addEventListener("click",stop);$("wideView").addEventListener("click",stop);
 ctx.canvas.width=1200;ctx.canvas.height=876;ctx.scale(2,2);build();render();requestAnimationFrame(frame);

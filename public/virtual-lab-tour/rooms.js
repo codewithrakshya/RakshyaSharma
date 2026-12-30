@@ -37,7 +37,7 @@ function drawTea(){
  for(let x of [152,260,368])box(x,12,6,89,0,cream);
  box(79,56,360,5,0,cream);drapes(c,80,14,360,94);
  for(const x of [16,504]){
- box(x-1,0,2,44,1,ink);dot(x,50,10,'#fff3bd');box(x-20,34,40,17,8,'#d67b8b');
+ box(x-1,0,2,44,1,ink);dot(x,50,10,roomLit()?'#fff3bd':'#aa8580');box(x-20,34,40,17,8,'#d67b8b');
  box(x-30,116,60,61,7,'#88b7a7');box(x-32,112,64,8,3,cream);dot(x,133,3,cream)
  }
  box(-6,71,44,42,6,'#785668');box(0,78,32,9,3,pink);box(5,97,21,15,4,cream);
@@ -53,7 +53,7 @@ function drawTea(){
  box(130,198,260,43,20,'#c48c72');box(130,192,260,42,20,'#ffdfb4');
  for(const x of [162,200,318,356]){
  dot(x+10,210,6,cream);box(x-10,201,20,21,6,cream);dot(x,205,7,'#ac714d');
- for(let j=0;j<2;j++)dot(x+Math.sin(now/450+j)*3,199-(reduce?j*5:(now/120+j*7)%14),2,'#fff9edcc')
+ for(let j=0;j<2;j++)dot(x+Math.sin((reduce?0:now/450)+j)*3,199-(reduce?j*5:(now/120+j*7)%14),2,'#fff9edcc')
  }
  dot(260,211,19,cream);for(const x of [250,261,271]){dot(x,210+x%4,7,'#d59562');dot(x-2,210+x%4,1.5,ink)}
  roomLight(c,'tea');
@@ -71,6 +71,12 @@ function drawTea(){
  c.restore()
 }
 const pmc=id=>'https://pmc.ncbi.nlm.nih.gov/articles/PMC'+id+'/';
+const favoriteLinks=[
+ 'https://www.simonandschuster.com/books/The-Gene/Siddhartha-Mukherjee/9781476733500',
+ 'https://www.mattridley.co.uk/books/genome-the-autobiography-of-a-species-in-23-chapters/',
+ 'https://cup.columbia.edu/book/the-epigenetics-revolution/9780231161176/',
+ 'https://www.hachettebookgroup.com/titles/judea-pearl/the-book-of-why/9780465097616/'
+];
 const favorites=[
  ['The Gene','Gene','Siddhartha Mukherjee'],
  ['Genome','DNA','Matt Ridley'],
@@ -200,7 +206,8 @@ function fillShelf(rotate=true){
  updateChoices();
  const panel=$('titles'),links=$('shelfLinks');panel.replaceChildren();links.replaceChildren();
  favorites.forEach(([name,label,author],i)=>{
- const hit=el('button');hit.title=name+' · '+author;hit.setAttribute('aria-label','Read '+hit.title);
+ const hit=el('a');hit.style.left='3.57%';hit.href=favoriteLinks[i];hit.rel='noopener noreferrer';hit.target='_blank';
+ hit.title=name+' · '+author;hit.setAttribute('aria-label','Open book page for '+hit.title);
  hit.style.top=(39+i*41)/347*100+'%';
  hit.onclick=()=>{takeBook(favorites[i],i,false)};
  links.append(hit)
@@ -212,7 +219,7 @@ function fillShelf(rotate=true){
  const row=el('div','reading'),link=el('a','',name+' ↗');
  link.href=url;link.rel='noreferrer';link.target='_blank';
  link.onclick=()=>{teaPick=item;takeBook(item,i,true)};
- const hit=el('button');hit.style.left='72%';hit.setAttribute('aria-label','Pick up '+name);hit.title='Pick up '+name;hit.style.top=(39+i*41)/347*100+'%';hit.onclick=link.onclick;links.append(hit);
+ const hit=link.cloneNode(false);hit.setAttribute('aria-label','Open '+name);hit.title='Open '+name;hit.style.top=(39+i*41)/347*100+'%';hit.onclick=link.onclick;links.append(hit);
  const talk=el('button','','Discuss over tea');talk.onclick=()=>teaTopic(item);
  row.append(link,el('small','',source),talk);panel.append(row)
  })
@@ -350,6 +357,7 @@ function drawLounge(dt){
  c.restore()
  });
  if(!napping&&!reduce&&now>pet.next&&Math.hypot(pet.u-pet.x,pet.v-pet.y)<2)wander();
+ if(reduce){pet.x=pet.u;pet.y=pet.v}
  const dx=pet.u-pet.x,dy=pet.v-pet.y,d=Math.hypot(dx,dy),f=Math.min(1,dt*94/(d||1));
  pet.x+=dx*f;pet.y+=dy*f;
  walkReader(c);roomLight(c,'lounge');
@@ -366,7 +374,7 @@ function drawLounge(dt){
 }
 
 $('floor').onclick=e=>{
- if(!relax){const r=e.target.getBoundingClientRect();if(e.clientY-r.top<r.height*.25)drawCurtains();return}
+ if(!relax){const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*560/r.width-20;if(x>78&&x<443&&e.clientY-r.top<r.height*.25)drawCurtains();return}
  if(relax){
  const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)*560/b.width-20,y=(e.clientY-b.top)*347/b.height;
  if(y<112&&x>139&&x<382){drawCurtains();return}
@@ -375,7 +383,7 @@ $('floor').onclick=e=>{
  else if(toy>=0)fetchToy(toy);
  else if(Math.hypot(x-pet.x,y-pet.y+20)<35){yip();wander()}
  else if(y>216)wander(x,y);
- else if(x<140)$('shelfLinks').querySelector('button').focus();
+ else if(x<140)$('shelfLinks').querySelector('a').focus();
  else if(x>380)$('titles').querySelector('a').focus();
  else cycleGuest(x<260?0:1);
  return}
@@ -396,12 +404,14 @@ function openRoom(id){
  if(id==='tea'){
  const pick=teaPick||reading[2]||regions[region][0];showTeaChoice(pick);
  lines=[[1,pick[4]],[4,pick[5]],[6,pick[6]],...banter];
- turn=0;paused=!motion;$('pauseTea').textContent=paused?'Resume':'Pause';setLine()
+ turn=0;paused=false;$('pauseTea').textContent=paused?'Resume':'Pause';setLine()
  }
 }
 for(const key of ['goOffice','lounge','tea'])$(key).onclick=()=>openRoom(key);
 const dog=el('button');dog.id='sparkleSpot';dog.setAttribute('aria-label','Play with Sparkle');$('scene').append(dog);
 dog.onclick=$('playDog').onclick=()=>{yip();if(relax)wander();else{openRoom('goOffice');startDog=performance.now()}};
+$('motion').addEventListener('click',()=>{reduce=!motion;tick=performance.now();$('pauseTea').hidden=!motion});
+$('pauseTea').hidden=!motion;
 openRoom('goOffice');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&office.hidden)openRoom('goOffice')});
 function animate(t){
@@ -409,7 +419,7 @@ function animate(t){
  if(office.hidden){
  ctx.setTransform(3,0,0,3,60,0);
  if(relax)drawLounge(dt);
- else{if(!paused&&t-tick>4600)next();drawTea()}
+ else{if(motion&&!paused&&t-tick>4600)next();drawTea()}
  }
  requestAnimationFrame(animate)
 }

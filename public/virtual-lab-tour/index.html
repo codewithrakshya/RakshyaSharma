@@ -15,7 +15,7 @@
     <div class="notice"><span class="indicator"></span><div><strong>Visitor tour</strong><p>Scripted demo · read-only</p></div></div>
   </section>
   <nav class="roomNav controls" aria-label="Visit a room">
-<button id="goOffice">Office</button><button id="curtains" aria-pressed="false">Close curtains</button><button id="lounge">Reading lounge</button><button id="tea">Break room</button><button id="playDog">Play with Sparkle</button><button id="quietBark" aria-pressed="false">Mute bark</button>
+<button id="goOffice">Office</button><button id="motion" class="quiet" aria-pressed="true">Motion on</button><button id="lounge">Reading lounge</button><button id="tea">Break room</button><button id="playDog">Play with Sparkle</button><button id="quietBark" aria-pressed="false">Mute bark</button>
 </nav>
 <section id="visitRooms" hidden>
 <div class="picture"><canvas id="floor" width="1680" height="1041" aria-label="Animated visitor room"></canvas><div id="shelfLinks" hidden></div></div>
@@ -29,7 +29,7 @@
 </aside></section>
   <section class="workspace"  aria-label="Virtual lab visitor tour">
     <div class="office-shell">
-      <div class="office-head"><div><p id="sceneEyebrow" class="eyebrow">The virtual office</p><h2 id="sceneTitle">Meet the team</h2></div><div class="controls"><button id="play" class="primary">▶ Watch sample meeting</button><button id="motion" class="quiet" aria-pressed="true">Motion on</button><button id="wideView" class="quiet" hidden>Back to office</button></div></div>
+      <div class="office-head"><div><p id="sceneEyebrow" class="eyebrow">The virtual office</p><h2 id="sceneTitle">Meet the team</h2></div><div class="controls"><button id="play" class="primary">▶ Watch sample meeting</button><button id="wideView" class="quiet" hidden>Back to office</button></div></div>
       <div class="scene-scroll">
         <div class="scene" id="scene">
           <canvas id="office" width="600" height="438" aria-label="Cartoon research office showing eight workstations, a central glass-walled huddle room, a conference table, whiteboard, lounge and Sparkle"></canvas>
