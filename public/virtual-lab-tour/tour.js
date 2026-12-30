@@ -246,6 +246,26 @@ function meetingView(c,t){
   // Far-side seats and specialists sit behind the conference table.
   const far=[{id:"lit",x:180,y:260},{id:"stat",x:300,y:260},{id:"eng",x:420,y:260}];
   for(const a of far){const r=byId(a.id);chair(c,a.x,a.y+15,"#dba9c5");sprite(c,a.x,a.y-(motion&&r.id===stageOrder[speakerIndex]?Math.floor(t/380)%2:0),r,1.65)}
+  // Draw the chairs and seated figures before the near table edge.
+  const sideSeats=[
+    {id:"dot",x:105,y:301},{id:"review",x:495,y:301},
+    {id:"write",x:59,y:364},{id:"mentor",x:541,y:364}
+  ];
+  for(const a of sideSeats){
+    const near=a.y>320, size=near?2:1.8;
+    const outside=a.x<300?-1:1;
+    c.save();
+    c.translate(a.x+outside*10,a.y);
+    c.fillStyle="#a86484";
+    c.beginPath();c.roundRect(-21,-18,42,41,10);c.fill();
+    c.fillStyle="#d592ae";
+    c.beginPath();c.roundRect(-19,-17,38,35,9);c.fill();
+    c.restore();
+    c.save();
+    c.beginPath();c.rect(a.x-50,a.y-65,100,85);c.clip();
+    sprite(c,a.x,a.y,byId(a.id),size);
+    c.restore();
+  }
   // Conference tabletop drawn in perspective from the researcher's place.
   poly(c,[[151,278],[449,278],[567,438],[33,438]],"#a98375");
   poly(c,[[151,270],[449,270],[565,429],[35,429]],"#ead0b6");
@@ -256,13 +276,11 @@ function meetingView(c,t){
   function mug(x,y){rect(c,x,y,10,13,"#faf3e8");rect(c,x+1,y+1,8,3,"#a37158");rect(c,x+10,y+3,4,6,"#faf3e8");rect(c,x+11,y+4,2,4,"#dbb7a9")}
   book(204,286,46,23);book(350,287,45,24);mug(172,309);mug(416,309);
   rect(c,275,282,50,29,"#50776a");rect(c,278,285,44,23,"#344e49");rect(c,282,289,36,15,"#a8cbb9");for(let i=0;i<5;i++)rect(c,285,291+i*2,16+i*3,1,"#537b70");rect(c,272,310,56,5,"#899c93");
-  const sideSeats=[{id:"dot",x:113,y:302,s:1.85},{id:"review",x:486,y:302,s:1.85},{id:"write",x:79,y:354,s:2.0},{id:"mentor",x:521,y:354,s:2.0}];
-  for(const a of sideSeats){const r=byId(a.id);chair(c,a.x,a.y+20,"#dba9c5");sprite(c,a.x,a.y-(motion&&r.id===stageOrder[speakerIndex]?Math.floor(t/380)%2:0),r,a.s)}
   // Researcher's own notebook and coffee at the bottom of the view.
   book(248,365,104,53);mug(368,391);rect(c,358,377,3,33,"#946280");rect(c,358,377,3,4,"#d9adbb");
   rect(c,0,432,600,6,"#b98a7f");
 }
-const huddleLabels={lit:[180,235],stat:[300,235],eng:[420,235],dot:[113,273],review:[486,273],write:[79,323],mentor:[521,323]};
+const huddleLabels={lit:[180,235],stat:[300,235],eng:[420,235],dot:[105,260],review:[495,260],write:[59,322],mentor:[541,322]};
 function positionMeetingName(){
   const label=$("meetingName"),pos=huddleLabels[selected];
   label.hidden=!focused||!pos;
