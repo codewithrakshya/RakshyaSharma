@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="A read-only illustrated tour of a personal AI-assisted genomics research workflow.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>The Genome Nook — Visitor Tour</title>
   <link rel="stylesheet" href="tour.css">
 </head>
@@ -14,12 +14,25 @@
     <div><h1>The Genome Nook<span>.</span></h1><p class="lead">Meet my research assistants and see how a genomics discussion works.</p></div>
     <div class="notice"><span class="indicator"></span><div><strong>Visitor tour</strong><p>Scripted demo · read-only</p></div></div>
   </section>
-  <section class="workspace" aria-label="Virtual lab visitor tour">
+  <nav class="roomNav controls" aria-label="Visit a room">
+<button id="goOffice">Office</button><button id="lounge">Reading lounge</button><button id="tea">Break room</button><button id="playDog">Play with Sparkle</button><button id="quietBark" aria-pressed="false">Mute bark</button>
+</nav>
+<section id="visitRooms" hidden>
+<div class="picture"><canvas id="floor" width="1680" height="1041" aria-label="Animated visitor room"></canvas><div id="shelfLinks" hidden></div></div>
+<aside class="panel" id="roomTools"><div id="quietRoom">
+<h2>Reading lounge</h2>
+<div id="guests" class="row"></div><p id="restName"></p>
+<div class="row" id="moods"><button>Read</button><button>Unwind</button><button>Nap</button></div>
+<small id="currentBook"></small><div class="row" id="toys"></div><div id="titles"  aria-live="polite"></div><button id="nextShelf">More readings ↻</button>
+<small>Tap the little rug for a nap. Tap again to wake Sparkle.</small></div>
+<div id="teaPanel" hidden><h2>Tea with everyone</h2><p class="eyebrow">Scripted conversation</p><p id="teaLine" aria-live="polite"></p><div class="controls"><button id="pauseTea">Pause</button><button id="nextTea">Next speaker</button></div><h3>Choose a topic</h3><div id="topics"></div></div>
+</aside></section>
+  <section class="workspace"  aria-label="Virtual lab visitor tour">
     <div class="office-shell">
       <div class="office-head"><div><p id="sceneEyebrow" class="eyebrow">The virtual office</p><h2 id="sceneTitle">Meet the team</h2></div><div class="controls"><button id="play" class="primary">▶ Watch sample meeting</button><button id="motion" class="quiet" aria-pressed="true">Motion on</button><button id="wideView" class="quiet" hidden>Back to office</button></div></div>
       <div class="scene-scroll">
         <div class="scene" id="scene">
-          <canvas id="office" width="600" height="438" aria-label="Cartoon research office showing eight workstations, a central glass-walled huddle room, a conference table, whiteboard, lounge and coffee station"></canvas>
+          <canvas id="office" width="600" height="438" aria-label="Cartoon research office showing eight workstations, a central glass-walled huddle room, a conference table, whiteboard, lounge and Sparkle"></canvas>
           <div id="hotspots"></div>
           <button id="room" class="room-hotspot" aria-label="Watch a scripted sample meeting"><span>Huddle room</span></button>
           <div id="bubble" class="bubble" aria-hidden="true" hidden></div>
@@ -53,5 +66,6 @@
   <section class="principles" aria-label="Research principles"><p><strong>Researcher-led.</strong> Evidence, reproducibility and critical review guide my work. I make all scientific decisions.</p></section>
 </main>
 <script src="tour.js"></script>
+<script src="rooms.js"></script>
 </body>
 </html>

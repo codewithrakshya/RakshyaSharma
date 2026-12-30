@@ -37,3 +37,28 @@
 .scene .desk:hover,.scene .desk:focus-visible{border-color:#a34e72}
 .scene .room-hotspot{left:35%;top:2%;width:30%;height:24%;align-items:flex-start}
 .scene .room-hotspot span{transform:none;font-size:clamp(9px,1.65cqw,13px);padding:2px 7px}
+
+#shelfLinks button{position:absolute;left:3.57%;width:24.5%;height:11.8%;background:transparent;border:0;box-shadow:none}
+#shelfLinks button:hover,#shelfLinks button:focus-visible{outline:3px solid #fff1cc;background:#fff1cc33}
+#shelfLinks a{position:absolute;left:72%;width:24.5%;height:11.8%;border-radius:7px}
+#shelfLinks a:hover,#shelfLinks a:focus-visible{outline:3px solid #fff1cc;background:#fff1cc33}
+#titles h3{margin:14px 0 3px;color:#784158;font:600 17px Georgia}
+.reading{border-bottom:1px solid #f1d7dc;padding:7px 0;font-size:14px}
+.reading small{margin:1px 0 4px}.reading button{font-size:12px;padding:4px 10px;background:#fbe8ed}
+#quietRoom h2{margin:10px 0}#restName{margin:6px 0}
+
+.roomNav{margin:0 0 16px;flex-wrap:wrap}
+#visitRooms{display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:16px}
+.picture{position:relative;border-radius:22px;overflow:hidden}
+#floor{display:block;width:100%;height:auto}
+#roomTools{max-height:690px;overflow:auto}
+#roomTools .row,#topics{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#roomTools button,.roomNav button{background:#fff1f4;border:1px solid #edcbd6;color:#753950;border-radius:18px;padding:8px 12px;font:inherit;cursor:pointer}
+#roomTools button[aria-pressed=true],.roomNav button[aria-pressed=true]{background:#984768;color:white}
+#roomTools a{color:#873854;display:block;font-weight:600}
+#roomTools small{display:block;margin:6px 0}
+#teaLine{background:#ffe1eb;padding:14px;border-radius:16px;min-height:84px}
+#shelfLinks a,#shelfLinks button{cursor:pointer}
+#sparkleSpot{position:absolute;left:6%;top:78%;height:18%;width:17%;background:transparent;border:0;cursor:pointer}
+.meeting #sparkleSpot{display:none}
+@media(max-width:850px){#visitRooms{grid-template-columns:1fr}#roomTools{max-height:none}}
