@@ -87,12 +87,12 @@ const shelves=[
  ['Genetic risk and healthy aging','Risk','APOE and polygenic scores',pmc(8208779),'How would you explain a risk score over tea?','Maybe as a forecast with a very wide margin.','Which part of that comparison would you change?']
  ],
  [
- ['Moving from Chitwan','Migration','Internal and international migration',pmc(3060790),'If you traced a journey from Chitwan, where would you start?','I’d ask who helped the first person find a place to stay.','Do you know a family story about a move like that?'],
- ['Kathmandu in relief','Geography','NASA · Elevation map','https://science.nasa.gov/earth/earth-observatory/elevation-map-of-kathmandu-nepal-1872/','Let’s trace a way out of Kathmandu Valley on a map.','I’d look for the lowest pass. What about the rivers?','Which route would you pick on foot?'],
- ['An Account of the Kingdom of Nepal','History','Francis Hamilton · Historical account','https://www.gutenberg.org/ebooks/30364','Whose voices would you look for in an old history of Nepal?','I’d want to hear from traders and the people hosting them.','What would you ask that the author might have missed?'],
- ['A journey to Katmandu','Travel','Laurence Oliphant · Period travelogue','https://www.gutenberg.org/ebooks/16226','What would you pack for an overland journey to Kathmandu?','A notebook. I’d collect the names of every stop.','Would those names still be on a map today?'],
- ['Nepal and Bhutan','History','Library of Congress · Country studies','https://www.loc.gov/item/93012226/','What could an old map tell us about movement across Nepal?','I’d compare market towns before and after a new road.','Which town should we look at first?'],
- ['The Himalayas from above','Himalayas','NASA · Astronaut photography','https://science.nasa.gov/earth/earth-observatory/an-astronauts-view-of-the-himalayas-144355/','Look at those ridges. Where would you put a walking trail?','I’d follow a valley until I found a crossing.','Would your choice change with the seasons?']
+ ["Lo Manthang’s walled capital", "Mustang", "UNESCO · 15th-century plateau city", "https://whc.unesco.org/en/tentativelists/5256", "Why build a capital so high on a windswept plateau?", "Lo Manthang grew beside the old Kali Gandaki trade corridor.", "What might its walls tell us about who controlled trade?"],
+ ["When one Malla kingdom became three", "Malla era", "The Met · Kathmandu Valley, 1482", "https://www.metmuseum.org/essays/arts-of-the-greater-himalayas", "In 1482 the Malla kingdom split into three states.", "Imagine being a sculptor with three royal courts nearby.", "How might the split have changed what patrons commissioned?"],
+ ["Silk in the tombs of Samdzong", "Cave tombs", "Upper Mustang · 5th–7th centuries CE", "https://phys.org/news/2016-04-nepali-textile-silk-road-south.html", "What would you expect to survive in a high desert tomb?", "Archaeologists found silk at Samdzong. Even cloth survived.", "How could we tell whether the weaver or the cloth traveled?"],
+ ["Beneath the Maya Devi Temple", "Lumbini", "UNESCO · Excavating an ancient shrine", "https://www.unesco.org/en/articles/earliest-buddhist-shrine-south-asia-discovered-lumbini-buddhas-birthplace-nepal", "At Lumbini, archaeologists found traces of a timber shrine.", "They also found an open space at its center.", "What clues could tell us whether a tree once grew there?"],
+ ["Kathmandu Valley’s royal squares", "Old cities", "UNESCO · Palaces and temples, 1500–1800", "https://whc.unesco.org/en/list/121", "Imagine market day in a royal square three centuries ago.", "I’d look for the places where worship and daily work met.", "What could worn steps tell us that a palace record might miss?"],
+ ["Newar artists in Tibet", "Art & migration", "The Met · Himalayan monastic art", "https://www.metmuseum.org/essays/arts-of-the-greater-himalayas", "Newar artists helped shape the art of Tibetan monasteries.", "I wonder what they taught local apprentices.", "How could we tell a traveling artist from a copied design?"]
  ]
 ];
 let page=-1,reading=[],teaPick=null;
@@ -159,7 +159,7 @@ function fillShelf(){
  links.append(lampSwitch);
  reading.forEach((item,i)=>{
  const [name,label,source,url]=item;
- if(i%2===0)panel.append(el('h3','',i?'Nepal · History & geography':'Research · Cognitive aging'));
+ if(i%2===0)panel.append(el('h3','',i?'Nepal · Landscapes & archaeology':'Research · Cognitive aging'));
  const row=el('div','reading'),link=el('a','',name+' ↗');
  link.href=url;link.rel='noreferrer';link.target='_blank';
  link.onclick=()=>{teaPick=item;takeBook(item,i,true)};
@@ -345,7 +345,7 @@ function openRoom(id){
  for(const key of ['goOffice','lounge','tea'])$(key).setAttribute('aria-pressed',key===id);
  if(relax){fillShelf();restPanel()}
  if(id==='tea'){
- const pick=teaPick||shelves[1][0];
+ const pick=teaPick||shelves[1][Math.max(page,0)*2];
  lines=[[1,pick[4]],[4,pick[5]],[6,pick[6]],...banter];
  turn=0;paused=!motion;$('pauseTea').textContent=paused?'Resume':'Pause';setLine()
  }
