@@ -226,8 +226,8 @@ function portrait(c,x,y,h,r,self,walking,wave=false){
  oval(side*16,11,5,2.7,'#f16c8177');
  oval(u,5,2.7,blink?.55:4,'#382638');
  if(!blink)oval(u+.7,3.5,1,1,'white');
- if(i===2||i===6){c.beginPath();c.arc(side*10,5,8,0,Math.PI*2);c.strokeStyle='#654153';c.lineWidth=1.55;c.stroke()}}
- if(i===2||i===6)stroke(-2,5,2,5,1.4,'#654153');
+ if(self||i===2||i===6){c.beginPath();c.arc(side*10,5,8,0,Math.PI*2);c.strokeStyle='#654153';c.lineWidth=1.55;c.stroke()}}
+ if(self||i===2||i===6)stroke(-2,5,2,5,1.4,'#654153');
  c.beginPath();c.moveTo(-4,13);c.quadraticCurveTo(0,wave?20:17,4,13);c.strokeStyle='#793d47';c.lineWidth=1.8;c.stroke();if(wave)oval(0,14,3,1.8+1.6*Math.sin(t*22),"#843d51");c.restore()
 }
 
@@ -403,6 +403,8 @@ function renderStudio(time,id,elapsed){
  const chosen=roles.findIndex(r=>r.id===id);
  ctx.save();ctx.scale(W/520,H/347);
  paintRoom(time);puppy(62,312);
+ ctx.save();ctx.fillStyle='#fff4f7';ctx.beginPath();ctx.roundRect(39,315,48,14,7);ctx.fill();
+ ctx.fillStyle='#843951';ctx.textAlign='center';ctx.font='bold 10px system-ui';ctx.fillText('Sparkle',63,325);ctx.restore();
  [...seats,[258,277]].forEach(([x,y],i)=>{
   const k=meeting?Math.min(1,Math.max(0,(elapsed-i*440)/3700)):0;
   x+=(235+i*8-x)*Math.min(1,k*2);y+=(105-y)*Math.max(0,2*k-1);

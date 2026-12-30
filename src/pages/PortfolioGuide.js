@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { scroller } from "react-scroll";
@@ -29,40 +29,27 @@ const greetings = [
   },
 ];
 
-function PixelResearcher() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const c = ref.current?.getContext("2d");
-    if (!c) return;
-    c.clearRect(0, 0, 42, 42);
-    const r = (x, y, w, h, color) => {
-      c.fillStyle = color;
-      c.fillRect(x, y, w, h);
-    };
-    // Hair, warm skin tone, the researcher's green jacket and a tiny raised hand.
-    r(13, 6, 16, 2, "#2d2726"); r(11, 8, 20, 8, "#2d2726");
-    r(10, 13, 5, 16, "#2d2726"); r(27, 12, 5, 17, "#2d2726");
-    r(14, 13, 14, 12, "#c68759"); r(12, 17, 3, 6, "#c68759");
-    r(27, 17, 3, 6, "#c68759"); r(15, 12, 5, 2, "#2d2726");
-    r(20, 10, 7, 4, "#2d2726"); r(26, 13, 3, 3, "#2d2726");
-    r(17, 17, 2, 3, "#3b3b32"); r(23, 17, 2, 3, "#3b3b32");
-    r(19, 21, 4, 1, "#8b533c"); r(19, 25, 4, 3, "#c68759");
-    r(14, 27, 14, 10, "#37664c"); r(17, 27, 8, 2, "#f9edda");
-    r(11, 28, 5, 8, "#37664c"); r(10, 34, 4, 4, "#c68759");
-    r(27, 27, 6, 6, "#37664c"); r(31, 21, 4, 10, "#37664c");
-    r(31, 16, 4, 7, "#c68759"); r(32, 14, 2, 3, "#c68759");
-    r(15, 36, 12, 3, "#4a514a"); r(15, 39, 5, 3, "#303a33");
-    r(23, 39, 5, 3, "#303a33");
-  }, []);
+function NookResearcher() {
   return (
-    <canvas
-      ref={ref}
-      width={42}
-      height={42}
-      aria-hidden="true"
-      className="w-12 h-12"
-      style={{ imageRendering: "pixelated" }}
-    />
+    <svg viewBox="0 0 80 80" aria-hidden="true" className="w-14 h-14">
+      <circle cx="40" cy="40" r="39" fill="#f9dce6"/>
+      <circle cx="29" cy="13" r="12" fill="#372733"/>
+      <rect x="13" y="11" width="54" height="57" rx="25" fill="#382834"/>
+      <path d="M17 70 Q20 54 40 54 Q60 54 63 70 Q40 87 17 70" fill="#ac5076"/>
+      <ellipse cx="40" cy="56" rx="9" ry="6" fill="#fff6e8"/>
+      <ellipse cx="40" cy="37" rx="23" ry="21" fill="#d99c74"/>
+      <path d="M16 34 Q14 10 40 10 Q65 11 64 33 Q53 31 46 20 Q36 31 16 34" fill="#382834"/>
+      {[30,50].map(x => (
+        <g key={x}>
+          <circle cx={x} cy="38" r="8.6" fill="#fff8f21c" stroke="#503040" strokeWidth="2.3"/>
+          <ellipse cx={x} cy="38" rx="2.4" ry="3.2" fill="#352131"/>
+          <circle cx={x-0.6} cy="37" r="0.8" fill="white"/>
+          <ellipse cx={x} cy="47" rx="4" ry="2" fill="#ec8189"/>
+        </g>
+      ))}
+      <path d="M39 37h2M36 49q4 5 8 0" fill="none" stroke="#71384a" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M52 20l7 5m-9-1 6 5" stroke="#ffc3d0" strokeWidth="2.8" strokeLinecap="round"/>
+    </svg>
   );
 }
 
@@ -143,9 +130,9 @@ export default function PortfolioGuide() {
         aria-controls={expanded ? "portfolio-guide-bubble" : undefined}
         onClick={() => setExpanded((open) => !open)}
         whileHover={reduceMotion ? undefined : { y: -3 }}
-        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-indigo-200 bg-indigo-50 shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+        className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-rose-200 bg-rose-50 shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
       >
-        <PixelResearcher />
+        <NookResearcher />
       </motion.button>
     </motion.aside>
   );
