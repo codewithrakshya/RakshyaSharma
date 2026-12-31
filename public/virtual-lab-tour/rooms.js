@@ -5,7 +5,7 @@ const cast=roles.slice(0,7).map(r=>({...r,alias:r.name}));
 const paintPerson=portrait;
 let now=0,reduce=!motion,relax=false,lines=[],turn=0,tick=0,paused=false;
 function el(tag,cls='',text=''){const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
-function person(x,y,h,r){paintPerson(ctx,x,y,h,r,false,false)}
+function person(x,y,h,r,self=false,walking=false){paintPerson(ctx,x,y,h,r,self,walking)}
 function puppy(x,y){const t=reduce?0:now/1000,c=ctx;c.save();c.translate(x,y);c.scale(.82,.82); function oval(x,y,w,h,color,a=0){c.beginPath();c.ellipse(x,y,w,h,a,0,Math.PI*2);c.fillStyle=color;c.fill()}
  const fur='#eab16f',cream='#fff2dc',ear='#a76143';
  oval(0,0,37,5,'#76304238');
@@ -29,86 +29,69 @@ const teaView=document.createElement('button');teaView.type='button';teaView.id=
 function teaViewLabel(){teaView.textContent=teaEye?'Overview':'Researcher view';teaView.setAttribute('aria-label',teaEye?'Switch to break room overview':'Switch to researcher eye view')}
 teaView.onclick=()=>{teaEye=!teaEye;teaViewLabel()};teaViewLabel();
 $('teaPanel').querySelector('h2').after(teaView);
-function currentTeaSeats(){return teaEye?[[100,166],[207,166],[314,166],[421,166],[34,269],[486,269],[437,332]]:teaSeats}
-function teaSide(c,x,y,h,r,i){
- const back=i===6,side=i===4?1:-1,t=reduce?0:now/1000;
- c.save();c.translate(x,y);c.scale(h/100,h/100);
- function oval(a,b,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(a,b,w,h,0,0,7);c.fill()}
- oval(0,-3,28,6,'#79445b33');
- oval(0,-25,22,24,['#c67994','#a76778','#729d93'][i-4]);
- oval(0,-58,back?28:24,30,r.hair);
- if(!back){
- oval(side*9,-54,16,23,r.skin);oval(side*23,-54,6,5,r.skin);
- oval(side*11,-77,19,12,r.hair);oval(-side*10,-51,13,27,r.hair);
- oval(side*17,-60,2,reduce?2.7:((t+i)%4<.16?.5:2.7),'#382638');
- oval(side*19,-49,4,2,'#e88c8e');oval(-side*1,-53,4,6,r.skin);
- c.strokeStyle='#885366';c.lineWidth=1.2;c.beginPath();c.moveTo(side*18,-43);c.lineTo(side*23,-44);c.stroke();
- oval(side*22,-24,15,6,r.skin)
- }else{
- oval(-14,-73,17,17,r.hair);oval(14,-71,17,20,r.hair);
- oval(-23,-64,9,12,r.hair);oval(23,-64,9,12,r.hair);
- c.strokeStyle='#ffd6e2';c.lineWidth=3;c.beginPath();c.arc(0,-63,23,3.5,5.7);c.stroke()
- }
- c.restore()
+let teaGuests=[0,1,6],teaVisit=null,lastVisit=0,visitSlot=0,visitNext=2,teaRoam=true;
+const teaRotate=document.createElement('button');teaRotate.type='button';teaRotate.textContent='Guests come and go';teaRotate.setAttribute('aria-pressed','true');
+teaRotate.onclick=()=>{teaRoam=!teaRoam;teaRotate.textContent=teaRoam?'Guests come and go':'Keep these guests';teaRotate.setAttribute('aria-pressed',String(teaRoam));lastVisit=now};teaView.after(teaRotate);
+function teaPlaces(){return teaEye?[[122,224],[260,200],[398,224]]:[[134,210],[260,185],[386,210]]}
+function currentTeaSeats(){const pos=teaPlaces();return Array.from({length:7},(_,i)=>{const slot=teaGuests.indexOf(i);return slot<0?[-999,-999]:pos[slot]})}
+function welcomeGuest(index){
+ if(teaGuests.includes(index)||teaVisit)return;
+ const slot=visitSlot++%3,out=teaGuests[slot];teaGuests[slot]=index;lastVisit=now;
+ if(!reduce)teaVisit={slot,out,guest:index,start:now}
 }
 function drawTea(){
- const positions=currentTeaSeats();
  const speaking=lines[turn];
+ if(teaVisit&&(reduce||now-teaVisit.start>1900))teaVisit=null;
+ if(speaking[0]>=0)welcomeGuest(speaking[0]);
+ if(!reduce&&teaRoam&&!teaVisit&&now-lastVisit>24000){
+ let next=visitNext++%7;while(teaGuests.includes(next))next=visitNext++%7;welcomeGuest(next)
+ }
  const c=ctx;c.save();c.textAlign='center';
  function box(x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
- function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
- const cream='#fff5e7',pink='#f6b7c6',ink='#764358';
- box(-20,0,560,347,0,'#ffe5dc');box(-20,132,560,220,0,'#eec6a7');
- for(let j=0;j<7;j++)box(-20,145+j*32,560,1,0,'#e4b99c');
- box(75,9,370,104,15,cream);box(82,16,356,90,10,'#bee1ec');
- outside(c,82,16,356,90);
- for(let x of [152,260,368])box(x,12,6,89,0,cream);
- box(79,56,360,5,0,cream);drapes(c,80,14,360,94);
- for(const x of [16,504]){
- box(x-1,0,2,44,1,ink);dot(x,50,10,roomLit()?'#fff3bd':'#aa8580');box(x-20,34,40,17,8,'#d67b8b');
- box(x-30,116,60,61,7,'#88b7a7');box(x-32,112,64,8,3,cream);dot(x,133,3,cream)
+ function oval(x,y,w,h,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()}
+ const cream='#fff4df',rose='#ce7b94',ink='#764358';
+ box(-20,0,560,347,0,'#fae0d8');box(-20,142,560,210,0,'#e8c4aa');
+ for(let j=0;j<7;j++)box(-20,149+j*31,560,1,0,'#dcae8f');
+ box(91,14,338,114,15,cream);outside(c,99,22,322,98);
+ for(let x of [206,307])box(x,18,5,106,0,cream);box(95,76,330,5,0,cream);drapes(c,91,14,338,114);
+ box(485,100,55,139,18,'#c18b8f');box(490,105,47,129,13,'#f6ced0');oval(498,177,3,3,'#a66c59');
+ box(10,105,64,88,9,'#bc926f');box(13,110,58,73,5,'#e4b68d');
+ for(let j=0;j<5;j++)box(18+j*10,111+j%2*6,8,28-j%2*6,2,['#88afa0','#c48498','#f3d593'][j%3]);
+ box(14,145,56,4,1,cream);oval(43,164,17,11,cream);oval(43,163,12,6,'#b18165');box(20,185,44,6,2,'#93664f');
+ for(let x of [35,468]){
+ box(x-10,117,20,25,7,rose);
+ for(let j=-2;j<=2;j++){c.save();c.translate(x+j*7,96+Math.abs(j)*5);c.rotate(j*.38);oval(0,0,5,16,j%2?'#8cad92':'#638c79');c.restore()}
  }
- box(-6,71,44,42,6,'#785668');box(0,78,32,9,3,pink);box(5,97,21,15,4,cream);
- for(let i=0;i<4;i++)box(482+i*11,80+i%2*6,10,32-i%2*6,2,[pink,cream,'#db987e','#98bea4'][i]);
- box(76,179,368,151,74,'#fbe7ce');box(84,185,352,139,69,'#edb0b8');
- box(53,100,415,84,21,'#ce7f98');box(51,142,420,46,16,pink);
- function seated(i){
- const [x,y]=positions[i],r=cast[i];
- if(i>3){box(x-43,y-56,86,65,25,'#bc748e');box(x-45,y-18,90,30,14,pink);teaSide(c,x,y,teaEye?84:75,r,i)}
- else person(x,y,75+(speaking[0]===i&&!reduce?2*Math.sin(now/170):0),r,false,false);
- box(x-26,y-4,52,18,9,i===speaking[0]?ink:cream);
- c.fillStyle=i===speaking[0]?'white':ink;c.font='bold 11px system-ui';c.fillText(r.alias,x,y+9)
+ oval(260,270,209,69,'#bd8790');oval(260,269,201,62,'#fff0dc');oval(260,269,193,55,'#ecc4c3');
+ const places=teaPlaces();
+ for(let slot=0;slot<3;slot++){
+ const i=teaGuests[slot],[x,y]=places[slot];
+ oval(x,y+9,43,9,'#8a4e5626');box(x-36,y-68,72,76,24,rose);box(x-40,y-24,80,32,15,'#e9a4b4');
+ for(const u of [-39,25])box(x+u,y-43,15,47,8,'#d68c9f');
+ const label=teaVisit?.slot===slot?teaVisit.out:i;
+ box(x-24,y+9,48,15,7,cream);c.font='bold 10px system-ui';c.fillStyle=ink;c.fillText(cast[label].alias,x,y+20);
+ if(teaVisit?.slot===slot)continue;
+ person(x,y,68+(speaking[0]===i&&!reduce?Math.sin(now/180):0),cast[i],false,false)
  }
- for(let i=0;i<4;i++)seated(i);
- if(teaEye){
- c.fillStyle='#bb8167';c.beginPath();c.moveTo(151,195);c.lineTo(369,195);c.lineTo(524,347);c.lineTo(-4,347);c.closePath();c.fill();
- c.fillStyle='#ffe0b7';c.beginPath();c.moveTo(153,191);c.lineTo(367,191);c.lineTo(511,341);c.lineTo(9,341);c.closePath();c.fill()
- }else{
- box(130,198,260,43,20,'#c48c72');box(130,192,260,42,20,'#ffdfb4');
- for(const x of [162,200,318,356]){
- dot(x+10,210,6,cream);box(x-10,201,20,21,6,cream);dot(x,205,7,'#ac714d');
- for(let j=0;j<2;j++)dot(x+Math.sin((reduce?0:now/450)+j)*3,199-(reduce?j*5:(now/120+j*7)%14),2,'#fff9edcc')
+ for(const [x,y] of [[66,251],[454,251]]){
+ box(x-14,y,4,27,2,'#a4725e');box(x+10,y,4,27,2,'#a4725e');oval(x,y,26,8,'#c68e70');oval(x,y-3,26,7,cream);
+ box(x-9,y-24,18,21,5,rose);oval(x+11,y-14,6,6,rose);oval(x+11,y-14,3,3,cream);oval(x,y-23,8,3,'#ad7453')
  }
- }
- dot(260,211,19,cream);for(const x of [250,261,271]){dot(x,210+x%4,7,'#d59562');dot(x-2,210+x%4,1.5,ink)}
- for(let i=4;i<7;i++)seated(i);
- if(teaEye){
- for(const x of [173,347]){dot(x+10,225,5,cream);box(x-9,214,18,21,5,cream);dot(x,216,8,'#b37b53')}
- dot(250,304,21,cream);box(219,279,33,35,10,pink);dot(236,282,16,'#ad7453');
- c.fillStyle=ink;c.font='italic 10px Georgia';c.fillText('Your seat',260,333)
+ if(teaEye){box(231,321,58,18,9,'#d394a8');c.fillStyle=ink;c.font='italic 10px Georgia';c.fillText('Your seat',260,334)}
+ if(teaVisit){
+ const v=teaVisit,age=(now-v.start)/950,enter=age>=1,t=Math.max(0,Math.min(1,enter?age-1:age)),[sx,sy]=places[v.slot];
+ const u=enter?1-t:t;const x=sx+(519-sx)*u,y=sy+(261-sy)*Math.min(1,u*3)+19*Math.sin(Math.PI*u);
+ const guest=cast[enter?v.guest:v.out];person(x,y,68,guest,false,true);
+ c.fillStyle=ink;c.font='10px system-ui';c.fillText(guest.alias+(enter?' joins':' heads out'),Math.min(480,Math.max(41,x)),y+15)
  }
  roomLight(c,'tea');
- const [speaker,words]=speaking;
- const title=speaker<0?'':cast[speaker].alias+'  ·  ';
- const line=words.replace(/[*#]/g,'').trim().replace(/\s+/g,' ');
- const [sx,sy]=positions[speaker]||[260,150],bx=Math.max(144,Math.min(376,sx)),by=sy>220?201:sy-125;
- const color='#ffdeea';
- box(bx-157,by-20,314,42,16,color);
- c.beginPath();c.moveTo(sx-7,by+19);c.lineTo(sx+7,by+19);c.lineTo(sx,by+30);c.fill();
- c.fillStyle=ink;c.font='bold 11px system-ui';
- const full=title+line,cut=full.length>47?full.lastIndexOf(' ',46):-1;
- if(cut>0){c.fillText(full.slice(0,cut),bx,by-3,294);c.fillText(full.slice(cut+1,cut+48)+(full.length>cut+48?'…':''),bx,by+12,294)}
- else c.fillText(full.slice(0,47),bx,by+5,294);
+ const slot=teaGuests.indexOf(speaking[0]),[sx,sy]=slot>=0?places[slot]:[260,170];
+ const arriving=teaVisit?.guest===speaking[0];
+ const text=arriving?cast[speaking[0]].alias+' is joining for tea…':(speaking[0]<0?'':cast[speaking[0]].alias+' · ')+speaking[1].replace(/[*#]/g,'').trim();
+ const bx=Math.max(159,Math.min(361,sx)),by=slot===1?54:teaEye?97:83;
+ box(bx-149,by-20,298,42,16,'#ffe0eb');c.fillStyle=ink;c.font='bold 11px system-ui';
+ const cut=text.length>44?text.lastIndexOf(' ',44):-1;
+ if(cut>0){c.fillText(text.slice(0,cut),bx,by-3,280);c.fillText(text.slice(cut+1,cut+45)+(text.length>cut+45?'…':''),bx,by+12,280)}else c.fillText(text,bx,by+5,280);
  c.restore()
 }
 const pmc=id=>'https://pmc.ncbi.nlm.nih.gov/articles/PMC'+id+'/';
@@ -433,7 +416,7 @@ function setLine(){
  tick=performance.now();
  const [i,line]=lines[turn];$('teaLine').textContent=cast[i].name+' · '+line
 }
-function next(){turn=(turn+1)%lines.length;setLine()}
+function next(){do{turn=(turn+1)%lines.length}while(!teaRoam&&!teaGuests.includes(lines[turn][0]));setLine()}
 $('nextTea').onclick=next;
 $('pauseTea').onclick=()=>{paused=!paused;tick=performance.now();$('pauseTea').textContent=paused?'Resume':'Pause'};
 function openRoom(id){
