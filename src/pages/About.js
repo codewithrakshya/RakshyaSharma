@@ -74,41 +74,14 @@ const About = () => {
               className="flex flex-col font-sans text-lg "
             >
               <p className="mb-4">
-                I’m a data analyst and bioinformatician based in San Francisco.
-                My work brings together genomic, clinical, public-health, and
-                research data to answer complex biomedical questions. I develop
-                analyses from the initial data strategy, harmonization, and
-                quality control through statistical modeling, validation,
-                visualization, and scientific reporting.
+                I’m a San Francisco-based bioinformatician who turns genomic
+                and health data into clear, reproducible research.
               </p>
               <p className="mb-4">
-                At the University of California, San Francisco, I develop and
-                execute analyses that integrate genetic, clinical, phenotype,
-                and biomarker datasets to investigate modifiable risk factors
-                and health outcomes in Alzheimer’s disease and aging
-                populations. I build reusable analytical workflows, establish
-                data-quality and validation practices, conduct statistical and
-                polygenic risk-score analyses, and translate findings for
-                interdisciplinary collaborators and scientific audiences.
-              </p>
-              <p className="mb-4">
-                My work has spanned UCSF, the UCSC Genomics Institute, the Broad
-                Institute, and Lawrence Berkeley National Laboratory. These
-                projects have included computational genomics, biomedical data
-                analysis, scientific software, and image analysis, often
-                requiring methods to be adapted across datasets, research
-                settings, and computing environments. I collaborate with
-                biological, clinical, and technical experts to move from raw
-                data to well-supported results.
-              </p>
-              <p className="mb-4">
-                I hold a B.S. in Computer Science with a minor in Bioinformatics
-                from UC Santa Cruz, with a technical foundation spanning
-                artificial intelligence, machine learning, predictive
-                modeling, computer vision, and high-performance computing. I am
-                also a UCSF PROPEL Post-Baccalaureate Scholar, where advanced
-                research mentorship and scientific communication complement my
-                work in biomedical data science and statistical genetics.
+                At UCSF, I study genetics, aging, and Alzheimer’s disease by
+                bringing together genetic, clinical, and biomarker data. I’m a
+                UCSF PROPEL Post-Baccalaureate Scholar and a UC Santa Cruz
+                Computer Science graduate with a minor in Bioinformatics.
               </p>
               <div className="p-5 mt-3 border border-indigo-100 bg-indigo-50 rounded-2xl">
                 <h3 className="mb-3 text-xl font-bold text-indigo-950">
@@ -116,25 +89,10 @@ const About = () => {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    "Computational biology",
-                    "Population health data science",
-                    "Epidemiologic data analysis",
                     "Statistical genetics",
-                    "Prevention science",
-                    "Aging & neurodegenerative disease",
-                    "Health disparities",
-                    "Biomedical data harmonization",
-                    "Clinical, EHR & cohort data",
+                    "Aging & Alzheimer’s research",
+                    "Population health",
                     "Reproducible workflows",
-                    "Multi-omics & high-dimensional data",
-                    "Artificial intelligence & machine learning",
-                    "Computer vision & image analysis",
-                    "Predictive modeling",
-                    "Translational genomics",
-                    "Precision & public health",
-                    "Implementation research",
-                    "Global health research",
-                    "High-performance computing",
                   ].map((focus) => (
                     <span
                       key={focus}
