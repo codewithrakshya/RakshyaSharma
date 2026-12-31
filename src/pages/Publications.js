@@ -107,7 +107,12 @@ const Publications = () => {
           {publications.map((publication) => (
             <article
               key={publication.title}
-              className="p-6 bg-white border border-gray-200 shadow-sm md:p-8 rounded-2xl"
+              role={publication.url ? "link" : undefined}
+              tabIndex={publication.url ? 0 : undefined}
+              aria-label={publication.url ? `Open publication: ${publication.title}` : undefined}
+              onClick={publication.url ? () => window.open(publication.url, "_blank", "noopener,noreferrer") : undefined}
+              onKeyDown={publication.url ? (event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); window.open(publication.url, "_blank", "noopener,noreferrer"); } } : undefined}
+              className={`p-6 bg-white border border-gray-200 shadow-sm md:p-8 rounded-2xl ${publication.url ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700" : ""}`}
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="px-3 py-1 text-sm font-bold text-white bg-indigo-800 rounded-full">
@@ -129,6 +134,7 @@ const Publications = () => {
               {publication.url ? (
                 <a
                   href={publication.url}
+                  onClick={(event) => event.stopPropagation()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center mt-5 font-bold text-indigo-700 hover:text-indigo-900"
