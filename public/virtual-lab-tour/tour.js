@@ -505,7 +505,7 @@ function renderStudio(time,id,elapsed){
  [...seats,[260,315]].forEach(([x,y],i)=>{
   const k=meeting?Math.min(1,Math.max(0,(elapsed-i*440)/3700)):0;
   x+=(235+i*8-x)*Math.min(1,k*2);y+=(105-y)*Math.max(0,2*k-1);
-  ctx.save();ctx.globalAlpha=Math.min(1,(1-k)*5);
+  ctx.save();ctx.globalAlpha=1;
   portrait(ctx,x,y,i===7?48:41,roles[i],i===7,k>0&&k<1,!meeting&&motion&&chosen===i&&time-greetingAt<2000);
   ctx.restore()
  });
