@@ -3,7 +3,7 @@
 const ctx=$('floor').getContext('2d'),office=document.querySelector('.workspace');
 const cast=roles.slice(0,7).map(r=>({...r,alias:r.name}));
 const paintPerson=portrait;
-let now=0,reduce=!motion,relax=false,lines=[],turn=0,tick=0,paused=false;
+let now=0,reduce=!motion,relax=false,lines=[],turn=0,tick=0,paused=false,lastFact=-1;
 function el(tag,cls='',text=''){const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
 function person(x,y,h,r,self=false,walking=false){paintPerson(ctx,x,y,h,r,self,walking)}
 function puppy(x,y){const t=reduce?0:now/1000,c=ctx;c.save();c.translate(x,y);c.scale(.82,.82); function oval(x,y,w,h,color,a=0){c.beginPath();c.ellipse(x,y,w,h,a,0,Math.PI*2);c.fillStyle=color;c.fill()}
@@ -18,10 +18,11 @@ function puppy(x,y){const t=reduce?0:now/1000,c=ctx;c.save();c.translate(x,y);c.
  oval(0,14,4,6,'#f18d99');oval(0,8,11,7,cream);oval(0,5,4,3,'#382637');c.restore()
 }
 const banter=[
- [0,'Who left a bookmark in my biscuit tin?'],[1,'Me. I was saving my place.'],[3,'How many chapters did you eat?'],[1,'Two. The ending was a little crumbly.'],
- [6,'Shall we take our tea to the lounge?'],[2,'Only if Sparkle shares the blanket.'],[5,'She’s offered us one corner.'],[4,'Very generous for someone that small.'],
- [3,'What would Sparkle call her first paper?'],[2,'A longitudinal study of dropped toast.'],[0,'Sample size?'],[5,'Every breakfast since Tuesday.'],
- [4,'What’s a tiny win from today?'],[6,'I took a walk before opening my laptop.'],[1,'I finished a chapter with my tea still hot.'],[3,'Teach me that last trick, please.']
+ [0,'Did anyone else make tea and forget where they put it?'],[1,'It’s next to the notebook.'],[2,'That notebook has become a very good coaster.'],[3,'I have been meaning to stretch since my last email.'],[4,'A walk to the kettle counts as a break.'],[5,'Any plans after work?'],[6,'A quiet evening and a book sounds lovely.'],[0,'I’m saving the last biscuit for future me.']
+];
+const teaFacts=[
+ {text:'A December 2026 Cell study mapped centromere organization across three generations and multiple cell types using fully phased T2T genomes.',label:'Read the Cell study · Dec 4, 2026',url:'https://pubmed.ncbi.nlm.nih.gov/43139034/'},
+ {text:'NASA reports that Webb observations of galaxy Hebe may show some of the universe’s earliest stars, about 440 million years after the Big Bang.',label:'NASA science note · Dec 18, 2026',url:'https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/'}
 ];
 const teaSeats=[[100,166],[207,166],[314,166],[421,166],[60,294],[460,294],[260,316]];
 let teaEye=true;
@@ -427,6 +428,7 @@ function openRoom(id){
  if(relax){fillShelf();restPanel()}
  if(id==='tea'){
  const pick=teaPick||reading[2]||regions[region][0];showTeaChoice(pick);
+  let fact=Math.floor(Math.random()*teaFacts.length);if(teaFacts.length>1&&fact===lastFact)fact=(fact+1)%teaFacts.length;lastFact=fact;$('teaFact').textContent=teaFacts[fact].text;$('teaFactLink').href=teaFacts[fact].url;$('teaFactLink').textContent=teaFacts[fact].label+' ↗';
  lines=[[1,pick[4]],[4,pick[5]],[6,pick[6]],...banter];
  turn=0;paused=false;$('pauseTea').textContent=paused?'Resume':'Pause';setLine()
  }
