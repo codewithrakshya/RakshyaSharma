@@ -74,14 +74,20 @@ const About = () => {
               className="flex flex-col font-sans text-lg "
             >
               <p className="mb-4">
-                I’m a San Francisco-based bioinformatician who turns genomic
-                and health data into clear, reproducible research.
+                I’m a San Francisco-based bioinformatician and data analyst.
+                At UCSF, I integrate genetic, clinical, phenotype, and biomarker
+                data to study modifiable risk factors and health outcomes in
+                Alzheimer’s disease and aging.
               </p>
               <p className="mb-4">
-                At UCSF, I study genetics, aging, and Alzheimer’s disease by
-                bringing together genetic, clinical, and biomarker data. I’m a
-                UCSF PROPEL Post-Baccalaureate Scholar and a UC Santa Cruz
-                Computer Science graduate with a minor in Bioinformatics.
+                I build reusable analyses spanning data harmonization, quality
+                control, statistical modeling, polygenic risk scores,
+                validation, and scientific communication. My work across UCSF,
+                the UCSC Genomics Institute, Broad Institute, and Lawrence
+                Berkeley National Laboratory includes RNA splicing, spinal
+                muscular atrophy, genomic software, and image analysis. I hold
+                a B.S. in Computer Science with a minor in Bioinformatics from
+                UC Santa Cruz.
               </p>
               <div className="p-5 mt-3 border border-indigo-100 bg-indigo-50 rounded-2xl">
                 <h3 className="mb-3 text-xl font-bold text-indigo-950">
