@@ -39,7 +39,7 @@ const About = () => {
   return (
     <section
       id="About"
-      className="flex-row items-center min-h-screen px-4 py-8"
+      className="flex-row items-center px-4 py-6"
     >
       <div className="relative flex justify-center overflow-hidden">
         <div>
