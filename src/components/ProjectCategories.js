@@ -128,12 +128,17 @@ function ProjectGrid({ items }) {
       {items.map((project, index) => (
         <motion.article
           key={project.name}
+          role="link"
+          tabIndex={0}
+          aria-label={`Open ${project.name} on GitHub`}
+          onClick={() => window.open(project.link, "_blank", "noopener,noreferrer")}
+          onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); window.open(project.link, "_blank", "noopener,noreferrer"); } }}
           custom={index}
           variants={cardVariants}
           initial="initial"
           animate="enter"
           whileHover={{ y: -6 }}
-          className="flex flex-col p-7 border border-gray-200 shadow-sm rounded-2xl bg-white"
+          className="flex flex-col p-7 border border-gray-200 shadow-sm rounded-2xl bg-white cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700"
         >
           <div className="flex items-center justify-center w-14 h-14 text-2xl text-white bg-indigo-800 rounded-xl">
             <FontAwesomeIcon icon={project.icon} />
@@ -171,6 +176,7 @@ function ProjectGrid({ items }) {
             {project.demoLink && (
               <a
                 href={project.demoLink}
+                onClick={(event) => event.stopPropagation()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center font-semibold text-indigo-700 hover:text-indigo-900"
@@ -184,6 +190,7 @@ function ProjectGrid({ items }) {
             )}
             <a
               href={project.link}
+              onClick={(event) => event.stopPropagation()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center font-semibold text-indigo-700 hover:text-indigo-900"

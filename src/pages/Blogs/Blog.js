@@ -29,7 +29,12 @@ const Blog = () => {
         {blogData.map((blog) => (
           <div
             key={blog.id}
-            className="overflow-hidden transition-transform transform bg-white border border-gray-200 shadow-md rounded-2xl hover:-translate-y-1"
+            role="link"
+            tabIndex={0}
+            aria-label={`Open ${blog.title}`}
+            onClick={() => blog.externalUrl ? window.open(blog.externalUrl, "_blank", "noopener,noreferrer") : window.location.assign(`/blog/${blog.id}`)}
+            onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); blog.externalUrl ? window.open(blog.externalUrl, "_blank", "noopener,noreferrer") : window.location.assign(`/blog/${blog.id}`); } }}
+            className="cursor-pointer overflow-hidden transition-transform transform bg-white border border-gray-200 shadow-md rounded-2xl hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700"
           >
             <div className="flex items-end h-40 p-6 bg-gradient-to-br from-indigo-900 via-indigo-700 to-sky-600">
               <span className="px-3 py-1 text-sm font-semibold text-indigo-900 bg-white rounded-full">
@@ -53,6 +58,7 @@ const Blog = () => {
                   href={blog.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(event) => event.stopPropagation()}
                   className="inline-block mt-5 font-bold text-indigo-700 hover:underline"
                 >
                   Read on {blog.platform} ↗
@@ -60,6 +66,7 @@ const Blog = () => {
               ) : (
                 <Link
                   to={`/blog/${blog.id}`}
+                  onClick={(event) => event.stopPropagation()}
                   className="inline-block mt-5 font-bold text-indigo-700 hover:underline"
                 >
                   Read article →
